@@ -36,6 +36,8 @@ struct monde
     float inflation; // une inflation initiale pour toutes les îes (en pourcent)
 };
 
+struct monde *generation_para(const char *filename, int nb_proc, int pid, int root);
+
 struct monde *generation(const char *filename);
 
 void creation_habitants(struct ile *ile_ptr);

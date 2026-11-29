@@ -1,21 +1,110 @@
 #include <mpi.h>
 #include "monde.hpp"
 
+struct monde *generation_para(const char *filename, int nb_proc, int pid, int root)
+{
+    struct monde *local_monde = (struct monde *)malloc(sizeof(struct monde));
+
+    int global_nb_iles;
+    ile **global_iles;
+    int *global_mat_adj;
+
+    if (pid == root)
+    {
+        ifstream f(filename);
+
+        // Affichage d'une erreur si le fichier n'est pas trouvé
+        if (!f)
+        {
+            cerr << "Fichier introuvable : " << filename << endl;
+            MPI_Abort(MPI_COMM_WORLD, 1);
+        }
+
+        f >> global_nb_iles;
+
+        global_iles = (struct ile **)malloc(global_nb_iles * sizeof(struct ile *));
+
+        for (int ind = 0; ind < global_nb_iles; ind++)
+        {
+            global_iles[ind] = (struct ile *)malloc(sizeof(struct ile));
+            f >> (global_iles[ind])->num >> (global_iles[ind])->nom >> (global_iles[ind])->nb_hab;
+        }
+
+        global_mat_adj = (int *)calloc(global_nb_iles * global_nb_iles, sizeof(int));
+
+        int nb_arete;
+        f >> nb_arete;
+
+        int a, b;
+        for (int i = 0; i < nb_arete; i++)
+        {
+            f >> a >> b;
+
+            if (a < 0 || a >= global_nb_iles || b < 0 || b >= global_nb_iles)
+            {
+                cerr << "Arete invalide : " << a << " " << b << endl;
+                continue;
+            }
+
+            global_mat_adj[a * global_nb_iles + b] = 1;
+            global_mat_adj[b * global_nb_iles + a] = 1;
+        }
+    }
+
+    MPI_Bcast(&global_nb_iles, 1, MPI_INT, root, MPI_COMM_WORLD);
+
+    if (pid != root)
+        global_iles = (struct ile **)malloc(global_nb_iles * sizeof(struct ile *));
+
+    // MPI_Bcast(&global_iles, global_nb_iles * sizeof(ile), MPI_BYTE, root, MPI_COMM_WORLD);
+    // for (int i = 0; i < global_nb_iles; i++)
+    // {
+    //     int num;
+    //     char *nom;
+    //     int nb_hab;
+    //     if (pid == root)
+    //     {
+    //         num = global_iles[i]->num;
+    //         nom = global_iles[i]->nom;
+    //         nb_hab = global_iles[i]->nb_hab;
+    //     }
+    //     MPI_Bcast(&num, 1, MPI_INT, root, MPI_COMM_WORLD);
+    //     MPI_Bcast(nom, 10, MPI_CHAR, root, MPI_COMM_WORLD);
+    //     MPI_Bcast(&nb_hab, 1, MPI_INT, root, MPI_COMM_WORLD);
+    //     struct ile *ile = (struct ile *)malloc(sizeof(struct ile));
+    //     ile->num = num;
+    //     *ile->nom = *nom;
+    //     ile->nb_hab = nb_hab;
+    //     global_iles[i] = ile;
+    // }
+
+    // MPI_Bcast(global_mat_adj, global_nb_iles * global_nb_iles, MPI_INT, root, MPI_COMM_WORLD);
+
+    // Partage des îles et de la matrice avec MPI_Scatterv
+
+    int quotient = global_nb_iles / nb_proc;
+    int reste = global_nb_iles % nb_proc;
+
+    int local_nb_iles = quotient + (pid < reste ? 1 : 0);
+    int debut = pid * quotient + (pid < reste ? pid : reste);
+
+
+    local_monde->inflation = inflation_initiale;
+
+    // for (int i = 0; i < global_nb_iles; i++)
+    //     free(global_iles[i]);
+    free(global_iles);
+    free(global_mat_adj);
+
+    return local_monde;
+}
+
 struct monde *generation(const char *filename)
 {
 
+    ifstream f(filename);
     struct monde *m = (struct monde *)malloc(sizeof(struct monde));
 
-    ifstream f(filename);
-
-    // Affichage d'une erreur si le fichier n'est pas trouvé
-    if (!f)
-    {
-        cerr << "Fichier introuvable : " << filename << endl;
-        MPI_Abort(MPI_COMM_WORLD, 1);
-    }
-
-    f >> m->nb_iles;
     int nb = m->nb_iles;
     m->mes_iles = (struct ile **)malloc(m->nb_iles * sizeof(struct ile *));
 

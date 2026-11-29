@@ -40,21 +40,22 @@ int main(int argc, char *argv[])
     // TODO à définir seulement dans le processus root
     // Ce ne serait pas mieux de juste récupérer les informations et tout de suite créer les mondes locaux
     // sans passer par un monde global ?
-    struct monde *mm = generation(filename);
+    // struct monde *mm = generation(filename, pid, root);
 
-    struct monde *local_monde = init_local_world(mm, nb_proc, pid);
+    // struct monde *local_monde = init_local_world(mm, nb_proc, pid);
 
-    show(pid, nb_proc, local_monde);
+    struct monde *local_monde = generation_para(filename, nb_proc, pid, root);
 
-    MPI_Barrier(MPI_COMM_WORLD);
+    // show(pid, nb_proc, local_monde);
 
-    simulation(local_monde, pid, nb_proc, 5);
+    // MPI_Barrier(MPI_COMM_WORLD);
 
-    show(pid, nb_proc, local_monde);
-    MPI_Barrier(MPI_COMM_WORLD);
+    // simulation(local_monde, pid, nb_proc, 5);
 
-    liberer_monde(&local_monde);
-    liberer_monde(&mm);
+    // show(pid, nb_proc, local_monde);
+    // MPI_Barrier(MPI_COMM_WORLD);
+
+    // liberer_monde(&local_monde);
 
     MPI_Finalize();
     return EXIT_SUCCESS;
