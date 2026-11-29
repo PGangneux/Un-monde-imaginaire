@@ -23,25 +23,35 @@ struct ile
     int num;
     char nom[10];
     int nb_hab;
-    struct habitant** liste_hab;
-    float gini;      // L ’ indice de Gini `a partir du revenu mensuel
-    int surface;     // La surface en hectare ( ha )
-    float inflation; // une inflation locale `a l ’^ı le
+    struct habitant **liste_hab;
+    float gini;      // L'indice de Gini à partir du revenu mensuel
+    int surface;     // La surface en hectare (ha)
+    float inflation; // une inflation locale à l'île
 };
 struct monde
 {
     struct ile **mes_iles; // pour la liste des îles
     int nb_iles;
-    int *mat_adj;    // la matrice d ’ adjacence ( comment les ^ı les sont connect ´e es ) .
-    float inflation; // une inflation initiale pour toutes les ^ı les ( en pourcent )
+    int *mat_adj;    // la matrice d'adjacence (comment les îles sont connectées).
+    float inflation; // une inflation initiale pour toutes les îes (en pourcent)
 };
 
-void affichage_monde(struct monde* m);
+struct monde *generation(const char *filename);
 
-void affichage_ile(struct ile* ile);
+void creation_habitants(struct ile *ile_ptr);
 
-void affichage_habitant(struct habitant* h);
+void update_habitant(struct ile *ile_ptr, int index);
 
-void liberer_monde(struct monde** m);
+struct monde *init_local_world(struct monde *m, int nb_proc, int pid);
+
+void show(int pid, int nb_proc, struct monde *m);
+
+void affichage_monde(struct monde *m);
+
+void affichage_ile(struct ile *ile);
+
+void affichage_habitant(struct habitant *h);
+
+void liberer_monde(struct monde **m);
 
 #endif
