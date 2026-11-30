@@ -36,9 +36,11 @@ struct monde
     float inflation; // une inflation initiale pour toutes les îes (en pourcent)
 };
 
-struct monde *generation_para(const char *filename, int nb_proc, int pid, int root);
+struct monde *generation(const char *filename, int nb_proc, int pid, int root);
 
-struct monde *generation(const char *filename);
+void loadfile(const char *filename, int &global_nb_iles, ile *&global_iles, int *&global_mat_adj);
+
+void share_datas(int &global_nb_iles, int root, int nb_proc, int pid, monde *local_monde, ile *global_iles, int *global_mat_adj);
 
 void creation_habitants(struct ile *ile_ptr);
 
@@ -49,6 +51,8 @@ struct monde *init_local_world(struct monde *m, int nb_proc, int pid);
 void show(int pid, int nb_proc, struct monde *m);
 
 void affichage_monde(struct monde *m);
+
+void affichage_mat_adj(int *global_mat_adj, int local_nb_iles, int global_nb_iles);
 
 void affichage_ile(struct ile *ile);
 
