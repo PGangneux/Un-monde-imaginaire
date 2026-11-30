@@ -136,6 +136,36 @@ struct monde *init_local_world(struct monde *m, int nb_proc, int pid)
     return local_monde;
 }
 
+// Revenu moyen d'une île
+// todo ne pas compter les enfants de moins de 18 ans
+float moyenne_revenu(const struct ile *ilei)
+{
+    if (ilei->nb_hab == 0)
+        return 0;
+
+    float somme = 0;
+    for (int j = 0; j < ilei->nb_hab; j++)
+    {
+        somme += ilei->liste_hab[j]->revenu;
+    }
+    return somme / ilei->nb_hab;
+}
+
+float moyenne_age(const struct ile *ilei)
+{
+    if (ilei->nb_hab == 0)
+        return 0;
+
+    float somme = 0;
+    for (int j = 0; j < ilei->nb_hab; j++)
+    {
+        somme += ilei->liste_hab[j]->age;
+    }
+    return somme / ilei->nb_hab;
+}
+
+
+
 void show(int pid, int nb_proc, struct monde *m)
 {
     for (int p = 0; p < nb_proc; p++)
