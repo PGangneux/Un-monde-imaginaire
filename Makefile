@@ -5,7 +5,7 @@ CXXFLAGS = -Wall -Wextra -std=c++11 -g
 VALGRINDFLAGS = --leak-check=full --show-leak-kinds=all --track-origins=yes --log-file=valgrind.%p.log
 
 TARGET = simulation
-SRC = main.c++ monde.c++ simulation.c++
+SRC = main.c++ monde.c++ simulation.c++ affichage.c++
 OBJ = $(SRC:.c++=.o)
 VALGRINDFILES = valgrind.*.log
 

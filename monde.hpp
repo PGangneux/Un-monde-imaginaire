@@ -8,6 +8,8 @@
 
 using namespace std;
 
+extern int root; // déclaration : la variable existe dans un .cpp
+
 #define inflation_initiale 2.5
 #define revenu_min 1.0
 #define revenu_max 10.0
@@ -67,5 +69,27 @@ void affichage_ile(struct ile *ile);
 void affichage_habitant(struct habitant *h);
 
 void liberer_monde(struct monde **m);
+
+float moyenne_revenu(const struct ile *ilei);
+
+float moyenne_age(const struct ile *ilei);
+
+float normaliser(float valeur, float min, float max);
+
+float revenu_min_global(const struct monde *m);
+float revenu_max_global(const struct monde *m);
+
+float age_min_global(const struct monde *m);
+float age_max_global(const struct monde *m);
+
+float gini_min_global(const struct monde *m);
+float gini_max_global(const struct monde *m);
+
+void caracteristiques(const struct ile *il, const float mins[3],
+                      const float maxs[3], float v[3]);
+
+void liberer_habitant(struct ile *il, int ind);
+
+void liberer_ile(struct monde **m, int i);
 
 #endif

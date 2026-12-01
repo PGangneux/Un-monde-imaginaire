@@ -8,10 +8,12 @@
 
 using namespace std;
 
+int root = 0; // variable globale
+
 int main(int argc, char *argv[])
 {
     MPI_Init(&argc, &argv);
-    int nb_proc, pid, root;
+    int nb_proc, pid;
     MPI_Comm_size(MPI_COMM_WORLD, &nb_proc);
     MPI_Comm_rank(MPI_COMM_WORLD, &pid);
 
@@ -37,7 +39,7 @@ int main(int argc, char *argv[])
         filename = "monde2.txt";
     }
 
-    int nb_year = 100;
+    int nb_year = 10;
 
     struct monde *local_monde = generation(filename, nb_proc, pid, root);
 
@@ -45,14 +47,11 @@ int main(int argc, char *argv[])
 
     MPI_Allreduce(&local_monde->nb_iles, &global_nb_iles, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
 
-    show(pid, nb_proc, local_monde, global_nb_iles);
-
-    MPI_Barrier(MPI_COMM_WORLD);
+    // show(pid, nb_proc, local_monde, global_nb_iles);
 
     simulation(local_monde, pid, nb_proc, nb_year, global_nb_iles);
 
     show(pid, nb_proc, local_monde, global_nb_iles);
-    MPI_Barrier(MPI_COMM_WORLD);
 
     liberer_monde(&local_monde);
 
