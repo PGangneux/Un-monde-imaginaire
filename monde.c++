@@ -19,8 +19,10 @@ struct monde *generation(const char *filename, int nb_proc, int pid, int root)
 
     share_datas(global_nb_iles, root, nb_proc, pid, local_monde, global_iles, global_mat_adj);
 
-    for (int i = 0; i < local_monde->nb_iles; i++)
+    for (int i = 0; i < local_monde->nb_iles; i++){
         creation_habitants(local_monde->mes_iles[i]); // alloue liste_hab + habitants
+        local_monde->mes_iles[i]->inflation = local_monde->inflation; // chaque ile initialise son inflatrion
+    }
 
     return local_monde;
 }

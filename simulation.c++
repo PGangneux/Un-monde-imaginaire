@@ -10,6 +10,8 @@
 #include <iomanip>
 #include <sstream>
 #include <string>
+#include "simulation.hpp"
+#include "affichage.hpp"
 
 
 #include "monde.hpp"
@@ -21,43 +23,44 @@ void niveau1(struct monde *m)
     for (int i = 0; i < m->nb_iles; i++)
     {
         ile *ile = m->mes_iles[i];
+        int nb_hab = ile->nb_hab;
+
+
+        // Indice de Gini : on ne fait que lire les revenus
         double somme_revenus = 0;
         double somme_diff_absolues = 0;
 
-        for (int j = 0; j < m->mes_iles[i]->nb_hab; j++)
+        for (int j = 0; j < nb_hab; j++)
         {
-            habitant *h = ile->liste_hab[j];
+            double rj = ile->liste_hab[j]->revenu;
+            somme_revenus += rj;
 
-            // pré-calcul pour la mise à jour de l'indice de Gini
-            somme_revenus += h->revenu; // ajout ri
-            for (int k = 0; k < m->mes_iles[i]->nb_hab; k++)
+            for (int k = j + 1; k < nb_hab; k++)   // chaque paire une seule fois
             {
-                habitant *h2 = ile->liste_hab[k];
-                somme_diff_absolues += fabs(h->revenu - h2->revenu); // ajout |ri - rj|
-            }
-
-            // habitant prend un an
-            h->age += 1;
-
-            // idexation du salaires en fonction de l'inflation de l'île
-            double inflation = ile->inflation; // en pourcentage
-            h->revenu *= (1 + inflation / 100.0);
-
-            // si un habitant a 18 ans, ont initialise son revenu
-            if (h->age == 18)
-            {
-                h->revenu = 1000 + rand() % 9001;
+                somme_diff_absolues += 2.0 * fabs(rj - ile->liste_hab[k]->revenu);
             }
         }
 
         // Calcul de l'indice de Gini pour l'île (av maj salires)
         if (somme_revenus != 0)
         {
-            ile->gini = somme_diff_absolues / (2 * ile->nb_hab * somme_revenus);
+            ile->gini = somme_diff_absolues / (2 * nb_hab * somme_revenus);
         }
         else
         {
             ile->gini = 0; // évite la division par zéro
+        }
+
+        // Mise à jour des habitants
+        for (int j = 0; j < nb_hab; j++)
+        {
+            habitant *h = ile->liste_hab[j];
+
+            h->age += 1;
+            h->revenu *= (1 + ile->inflation / 100.0);
+
+            if (h->age == 18)
+                h->revenu = 1000 + rand() % 9001;
         }
 
         // mortalité/naissance : au + 5% de la population meurt.
@@ -289,141 +292,6 @@ void update_inflation(const struct monde *m, float centres[3][3], std::vector<in
 
 
 
-// fonction realiser avec claude
-void afficher_niveau3(const struct monde *m, const float centres[3][3],
-                      const float mins[3], const float maxs[3],
-                      const std::vector<int> &groupes,
-                      const std::vector<float> &ancienne_inflation)
-{
-    int rang, nb_proc;
-    MPI_Comm_rank(MPI_COMM_WORLD, &rang);
-    MPI_Comm_size(MPI_COMM_WORLD, &nb_proc);
-
-    // --- Vérification 1 : chaque centre est la moyenne de son groupe ---
-    float verif[3][3];
-    std::copy(&centres[0][0], &centres[0][0] + 9, &verif[0][0]);
-    calcul_centres(m, verif, mins, maxs, groupes); // collectif
-
-    bool centres_ok = true;
-    for (int c = 0; c < 3; c++)
-        for (int d = 0; d < 3; d++)
-            if (std::fabs(verif[c][d] - centres[c][d]) > 1e-5f)
-                centres_ok = false;
-
-    // --- Nombre d'îles par groupe ---
-    int nb_local[3] = {};
-    int nb_global[3] = {};
-    for (int i = 0; i < m->nb_iles; i++)
-        if (groupes[i] >= 0)
-            nb_local[groupes[i]]++;
-    MPI_Allreduce(nb_local, nb_global, 3, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
-
-    // --- Chaque processus prépare ses lignes ---
-    std::ostringstream texte;
-    texte << std::fixed << std::setprecision(3);
-
-    for (int i = 0; i < m->nb_iles; i++)
-    {
-        const struct ile *il = m->mes_iles[i];
-
-        texte << std::left << std::setw(5) << rang
-              << std::setw(11) << il->nom << std::right;
-
-        if (groupes[i] < 0)
-        {
-            texte << "  (ile vide)\n";
-            continue;
-        }
-
-        float v[3];
-        caracteristiques(il, mins, maxs, v);
-
-        float dist[3];
-        for (int c = 0; c < 3; c++)
-            dist[c] = distance_euclidienne(v, centres[c]);
-
-        // --- Vérification 2 : l'île est dans le groupe le plus proche ---
-        int g = groupes[i];
-        bool ok = dist[g] <= dist[0] && dist[g] <= dist[1] && dist[g] <= dist[2];
-
-        texte << std::setw(10) << moyenne_revenu(il)
-              << std::setw(8) << moyenne_age(il)
-              << std::setw(7) << il->gini
-              << std::setw(8) << dist[0]
-              << std::setw(7) << dist[1]
-              << std::setw(7) << dist[2]
-              << std::setw(4) << g
-              << std::setw(9) << ancienne_inflation[i]
-              << " -> " << std::setw(6) << il->inflation
-              << "  " << (ok ? "OK" : "ERREUR") << "\n";
-    }
-
-    std::string lignes = texte.str();
-
-    // --- Les autres processus envoient leur texte à root ---
-    if (rang != root)
-    {
-        MPI_Send(lignes.c_str(), static_cast<int>(lignes.size()), MPI_CHAR,
-                 root, 0, MPI_COMM_WORLD);
-        return;
-    }
-
-    // --- Seul root affiche ---
-    std::cout << std::fixed << std::setprecision(3);
-    std::cout << "\n================ NIVEAU 3 ================\n";
-    std::cout << "\nCENTRES (valeurs reelles)\n";
-    std::cout << "Grp  Nb iles    Revenu     Age   Gini  Gini norm.\n";
-
-    // Affichés par Gini décroissant
-    int ordre[3] = {0, 1, 2};
-    std::sort(ordre, ordre + 3, [&centres](int a, int b) {
-        return centres[a][2] > centres[b][2];
-    });
-
-    for (int k = 0; k < 3; k++)
-    {
-        int c = ordre[k];
-        std::cout << std::setw(3) << c << std::setw(9) << nb_global[c];
-
-        // largeur des colonnes : revenu, âge, gini
-        const int largeur[3] = {10, 8, 7};
-        for (int d = 0; d < 3; d++)
-            std::cout << std::setw(largeur[d])
-                      << mins[d] + centres[c][d] * (maxs[d] - mins[d]);
-
-        std::cout << std::setw(12) << centres[c][2] << "\n";
-    }
-
-    std::cout << "\nILES\n";
-    std::cout << "Proc Ile            Revenu     Age   Gini"
-              << "      d0     d1     d2 Grp  Inflation (avant -> apres)\n";
-
-    for (int p = 0; p < nb_proc; p++)
-    {
-        if (p == root)
-        {
-            std::cout << lignes;
-            continue;
-        }
-
-        MPI_Status status;
-        MPI_Probe(p, 0, MPI_COMM_WORLD, &status);
-
-        int taille;
-        MPI_Get_count(&status, MPI_CHAR, &taille);
-
-        std::vector<char> recu(taille);
-        MPI_Recv(recu.data(), taille, MPI_CHAR, p, 0,
-                 MPI_COMM_WORLD, MPI_STATUS_IGNORE);
-
-        std::cout.write(recu.data(), taille);
-    }
-
-    std::cout << "\nCentres = moyenne de leur groupe : "
-              << (centres_ok ? "OK" : "ERREUR") << "\n";
-    std::cout << "==========================================\n" << std::endl;
-}
-
 
 
 
@@ -469,7 +337,9 @@ void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
 {
     for (int year = 0; year < nb_year; year++)
     {
+        std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
         niveau1(local_monde);
+        afficher_niveau1(local_monde, avant);   // à faire avant niveau2
         niveau2(local_monde, year);
 
         if (year % 10 == 0){
