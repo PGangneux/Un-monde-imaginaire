@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-FICHIERS = ["monde1.txt", "monde2.txt", "monde3.txt"]
+FICHIERS = ["monde2.txt", "monde2.txt", "monde3.txt", "monde4.txt", "monde5.txt"]
 PROCESSUS = [1, 2, 4, 6, 8, 12]
 
 

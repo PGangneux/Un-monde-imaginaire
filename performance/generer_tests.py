@@ -8,7 +8,7 @@ import argparse
 import random
 import string
 
-MAX_ILES = 1000
+MAX_ILES = 10000
 
 
 def generer_noms(nb):
