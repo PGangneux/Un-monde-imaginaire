@@ -1,3 +1,7 @@
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <limits>
 #include <mpi.h>
 #include "monde.hpp"
 
@@ -155,6 +159,180 @@ void update_habitant(struct ile *ile_ptr, int index)
     h->age = 0;
     h->revenu = 0;
 }
+
+// Ramène une valeur entre 0 et 1
+float normaliser(float valeur, float min, float max)
+{
+    if (max == min)
+        return 0; // évite la division par zéro
+    return (valeur - min) / (max - min);
+}
+
+
+// Revenu moyen d'une île
+// todo ne pas compter les enfants de moins de 18 ans
+float moyenne_revenu(const struct ile *ilei)
+{
+    if (ilei->nb_hab == 0)
+        return 0;
+
+    int nb_per_maj = 0;
+    float somme = 0;
+    for (int j = 0; j < ilei->nb_hab; j++)
+    {
+        if (ilei->liste_hab[j]->revenu >= 18){
+            somme += ilei->liste_hab[j]->revenu;
+            nb_per_maj += 1;
+        }
+    }
+    if (nb_per_maj == 0) return 0;
+    return somme / nb_per_maj;
+}
+
+float moyenne_age(const struct ile *ilei)
+{
+    if (ilei->nb_hab == 0)
+        return 0;
+
+    float somme = 0;
+    for (int j = 0; j < ilei->nb_hab; j++)
+    {
+        somme += ilei->liste_hab[j]->age;
+    }
+    return somme / ilei->nb_hab;
+}
+
+// Plus petit revenu moyen parmi les îles de TOUS les processus
+float revenu_min_global(const struct monde *m)
+{
+    float min_local = std::numeric_limits<float>::max();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+        if (ilei->nb_hab == 0)
+            continue; // une île vide ne doit pas imposer un minimum à 0
+
+        float moyenne = moyenne_revenu(ilei);
+        if (moyenne < min_local)
+            min_local = moyenne;
+    }
+
+    float min_global;
+    MPI_Allreduce(&min_local, &min_global, 1, MPI_FLOAT, MPI_MIN, MPI_COMM_WORLD);
+    return min_global;
+}
+
+// Plus grand revenu moyen parmi les îles de TOUS les processus
+float revenu_max_global(const struct monde *m)
+{
+    float max_local = std::numeric_limits<float>::lowest();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+
+        float moyenne = moyenne_revenu(ilei);
+        if (moyenne > max_local)
+            max_local = moyenne;
+    }
+
+    float max_global;
+    MPI_Allreduce(&max_local, &max_global, 1, MPI_FLOAT, MPI_MAX, MPI_COMM_WORLD);
+    return max_global;
+}
+
+// Plus petit age moyen parmi les îles de TOUS les processus
+float age_min_global(const struct monde *m)
+{
+    float min_local = std::numeric_limits<float>::max();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+        if (ilei->nb_hab == 0)
+            continue; // une île vide ne doit pas imposer un minimum à 0
+
+        float moyenne = moyenne_age(ilei);
+        if (moyenne < min_local)
+            min_local = moyenne;
+    }
+
+    float min_global;
+    MPI_Allreduce(&min_local, &min_global, 1, MPI_FLOAT, MPI_MIN, MPI_COMM_WORLD);
+    return min_global;
+}
+
+// Plus grand age moyen parmi les îles de TOUS les processus
+float age_max_global(const struct monde *m)
+{
+    float max_local = std::numeric_limits<float>::lowest();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+
+        float moyenne = moyenne_age(ilei);
+        if (moyenne > max_local)
+            max_local = moyenne;
+    }
+
+    float max_global;
+    MPI_Allreduce(&max_local, &max_global, 1, MPI_FLOAT, MPI_MAX, MPI_COMM_WORLD);
+    return max_global;
+}
+
+// Plus petit Gini parmi les îles de TOUS les processus
+float gini_min_global(const struct monde *m)
+{
+    float min_local = std::numeric_limits<float>::max();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+        if (ilei->nb_hab == 0)
+            continue;
+
+        float gini = ilei->gini;
+        if (gini < min_local)
+            min_local = gini;
+    }
+
+    float min_global;
+    MPI_Allreduce(&min_local, &min_global, 1, MPI_FLOAT, MPI_MIN, MPI_COMM_WORLD);
+    return min_global;
+}
+
+// Plus grand Gini parmi les îles de TOUS les processus
+float gini_max_global(const struct monde *m)
+{
+    float max_local = std::numeric_limits<float>::lowest();
+
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        const struct ile *ilei = m->mes_iles[i];
+        if (ilei->nb_hab == 0)
+            continue;
+
+        float gini = ilei->gini;
+        if (gini > max_local)
+            max_local = gini;
+    }
+
+    float max_global;
+    MPI_Allreduce(&max_local, &max_global, 1, MPI_FLOAT, MPI_MAX, MPI_COMM_WORLD);
+    return max_global;
+}
+
+// v = { revenu, âge, gini } normalisés d'une île
+void caracteristiques(const struct ile *il, const float mins[3],
+                      const float maxs[3], float v[3])
+{
+    v[0] = normaliser(moyenne_revenu(il), mins[0], maxs[0]);
+    v[1] = normaliser(moyenne_age(il), mins[1], maxs[1]);
+    v[2] = normaliser(il->gini, mins[2], maxs[2]);
+}
+
 
 void show(int pid, int nb_proc, struct monde *m)
 {
