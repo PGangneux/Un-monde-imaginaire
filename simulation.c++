@@ -274,26 +274,6 @@ void niveau2(struct monde *m, int year, int nb_proc, int pid, int global_nb_iles
         compare_update_iles(m, il, l.voisine, l.pid_voisine, pid);
         casser_ponts_iles(m, year, il, l.voisine, l.pid_voisine, l.local, global_nb_iles, pid);
     }
-
-    // for (int local_ile_num = 0; local_ile_num < m->nb_iles; local_ile_num++)
-    // {
-    //     struct ile *ile = m->mes_iles[local_ile_num];
-    //     int nb_ponts = nb_ponts_ile(m, local_ile_num, global_nb_iles);
-    //     int *indices_ponts = (int *)malloc(nb_ponts * sizeof(int));
-    //     iles_voisines(indices_ponts, m, local_ile_num, global_nb_iles);
-
-    //     for (int j = 0; j < nb_ponts; j++)
-    //     {
-    //         int ile_voisine_num = indices_ponts[j];
-
-    //         int pid_ile_voisine = getIlePID(nb_proc, ile_voisine_num, global_nb_iles);
-
-    //         compare_update_iles(m, ile, ile_voisine_num, pid_ile_voisine, pid);
-
-    //         casser_ponts_iles(m, year, ile, ile_voisine_num, pid_ile_voisine, local_ile_num, global_nb_iles, pid);
-    //     }
-    //     free(indices_ponts);
-    // }
 }
 
 float distance_euclidienne(const float v[3], const float centre[3])
