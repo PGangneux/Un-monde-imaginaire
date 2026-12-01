@@ -4,68 +4,68 @@
 ====================================
 4 iles dans ce monde :
 taa->20 habitants:
-taa_0 	84 ans 	(3615€)
-taa_1 	4 ans 	(0€)
-taa_2 	43 ans 	(3598€)
-taa_3 	93 ans 	(3099€)
-taa_4 	59 ans 	(7056€)
-taa_5 	38 ans 	(2711€)
-taa_6 	65 ans 	(9844€)
-taa_7 	42 ans 	(4623€)
-taa_8 	26 ans 	(2320€)
-taa_9 	33 ans 	(3165€)
-taa_10 	59 ans 	(5957€)
-taa_11 	27 ans 	(6398€)
-taa_12 	39 ans 	(5550€)
-taa_13 	16 ans 	(0€)
-taa_14 	10 ans 	(0€)
-taa_15 	81 ans 	(9300€)
-taa_16 	32 ans 	(7333€)
-taa_17 	78 ans 	(6761€)
-taa_18 	91 ans 	(3888€)
-taa_19 	10 ans 	(0€)
+taa_0 	63 ans 	(1668€)
+taa_1 	74 ans 	(1773€)
+taa_2 	57 ans 	(4972€)
+taa_3 	65 ans 	(7546€)
+taa_4 	11 ans 	(0€)
+taa_5 	91 ans 	(6105€)
+taa_6 	12 ans 	(0€)
+taa_7 	87 ans 	(3189€)
+taa_8 	27 ans 	(7827€)
+taa_9 	85 ans 	(9259€)
+taa_10 	51 ans 	(4297€)
+taa_11 	18 ans 	(1279€)
+taa_12 	29 ans 	(1424€)
+taa_13 	85 ans 	(3422€)
+taa_14 	88 ans 	(3528€)
+taa_15 	50 ans 	(6074€)
+taa_16 	19 ans 	(8776€)
+taa_17 	46 ans 	(2045€)
+taa_18 	13 ans 	(0€)
+taa_19 	55 ans 	(6017€)
 inflation : 2.5
 indice de Gini : 0
 fas->10 habitants:
-fas_0 	35 ans 	(7922€)
-fas_1 	69 ans 	(4512€)
-fas_2 	88 ans 	(5022€)
-fas_3 	7 ans 	(0€)
-fas_4 	7 ans 	(0€)
-fas_5 	80 ans 	(4420€)
-fas_6 	33 ans 	(7756€)
-fas_7 	24 ans 	(4235€)
-fas_8 	7 ans 	(0€)
-fas_9 	25 ans 	(9617€)
+fas_0 	29 ans 	(9662€)
+fas_1 	89 ans 	(4268€)
+fas_2 	62 ans 	(2920€)
+fas_3 	58 ans 	(2825€)
+fas_4 	79 ans 	(5126€)
+fas_5 	69 ans 	(8077€)
+fas_6 	21 ans 	(7752€)
+fas_7 	86 ans 	(8336€)
+fas_8 	12 ans 	(0€)
+fas_9 	28 ans 	(4577€)
 inflation : 2.5
 indice de Gini : 0
 bop->5 habitants:
-bop_0 	71 ans 	(9928€)
-bop_1 	76 ans 	(7824€)
-bop_2 	25 ans 	(1150€)
-bop_3 	33 ans 	(7830€)
-bop_4 	43 ans 	(5878€)
+bop_0 	19 ans 	(4681€)
+bop_1 	56 ans 	(6627€)
+bop_2 	4 ans 	(0€)
+bop_3 	26 ans 	(5403€)
+bop_4 	2 ans 	(0€)
 inflation : 2.5
 indice de Gini : 0
 mig->18 habitants:
-mig_0 	87 ans 	(5902€)
-mig_1 	82 ans 	(5884€)
-mig_2 	67 ans 	(8622€)
-mig_3 	17 ans 	(0€)
-mig_4 	9 ans 	(0€)
-mig_5 	71 ans 	(3216€)
-mig_6 	67 ans 	(8850€)
-mig_7 	82 ans 	(3022€)
-mig_8 	62 ans 	(6408€)
-mig_9 	33 ans 	(6089€)
-mig_10 	88 ans 	(8766€)
-mig_11 	97 ans 	(9903€)
-mig_12 	72 ans 	(2805€)
-mig_13 	48 ans 	(3376€)
-mig_14 	79 ans 	(8720€)
-mig_15 	3 ans 	(0€)
-mig_16 	73 ans 	(4597€)
-mig_17 	42 ans 	(9209€)
+mig_0 	17 ans 	(0€)
+mig_1 	96 ans 	(3482€)
+mig_2 	95 ans 	(5108€)
+mig_3 	35 ans 	(2773€)
+mig_4 	46 ans 	(2779€)
+mig_5 	38 ans 	(7610€)
+mig_6 	33 ans 	(5446€)
+mig_7 	74 ans 	(8059€)
+mig_8 	84 ans 	(9792€)
+mig_9 	84 ans 	(9793€)
+mig_10 	91 ans 	(8035€)
+mig_11 	100 ans 	(4638€)
+mig_12 	14 ans 	(0€)
+mig_13 	66 ans 	(1742€)
+mig_14 	33 ans 	(5791€)
+mig_15 	52 ans 	(1514€)
+mig_16 	71 ans 	(4941€)
+mig_17 	63 ans 	(8639€)
 inflation : 2.5
 indice de Gini : 0
 connectivité : 
@@ -78,10 +78,10 @@ Fin du processus 0
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.38969   0.38969   2.500      0    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   2.500      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.500      0    0    0        0  OK      OK      OK
-0    mig             18   0.34712   0.34712   2.500      1    1    1        0  OK      OK      OK
+0    taa             20   0.41850   0.41850   2.500      1    1    0        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.500      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   2.500      0    0    0        0  OK      OK      OK
+0    mig             18   0.35178   0.35178   2.500      0    1    1        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -91,16 +91,16 @@ Iles en erreur : 0  -> TOUT EST OK
 
 CENTRES (valeurs reelles)
 Grp  Nb iles    Revenu     Age   Gini  Gini norm.
-  2        1  6367.300  38.500  0.421       1.000
-  0        1  5459.279  47.500  0.390       0.826
-  1        2  6501.514  53.883  0.293       0.296
+  2        2  5326.199  36.175  0.433       0.902
+  1        1  5828.503  61.667  0.352       0.339
+  0        1  6097.953  54.300  0.303       0.000
 
 ILES
 Proc Ile            Revenu     Age   Gini      d0     d1     d2 Grp  Inflation (avant -> apres)
-0    taa          5459.279  47.500  0.390   0.000  1.059  0.901   0    2.500 ->  2.500  OK
-0    fas          6367.300  38.500  0.421   0.901  1.089  0.000   2    2.500 ->  3.000  OK
-0    bop          6685.050  50.600  0.239   1.308  0.376  1.220   1    2.500 ->  2.000  OK
-0    mig          6317.978  57.167  0.347   0.902  0.376  1.081   1    2.500 ->  2.000  OK
+0    taa          4942.807  49.950  0.418   1.288  0.945  0.493   2    2.500 ->  3.000  OK
+0    fas          6097.953  54.300  0.303   0.000  0.452  1.214   0    2.500 ->  2.000  OK
+0    bop          5709.591  22.400  0.447   1.332  1.203  0.493   2    2.500 ->  3.000  OK
+0    mig          5828.503  61.667  0.352   0.452  0.000  0.963   1    2.500 ->  2.500  OK
 
 Centres = moyenne de leur groupe : OK
 ==========================================
@@ -108,10 +108,10 @@ Centres = moyenne de leur groupe : OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.38969   0.38969   2.500      0    1    1        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.34754   0.34754   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.44418   0.44418   3.000      0    1    0        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.30286   0.30286   2.500      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -119,10 +119,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.35209   0.35209   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.34754   0.34754   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.44418   0.44418   3.000      1    1    0        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.30286   0.30286   2.500      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -130,10 +130,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.37751   0.37751   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.34754   0.34754   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.48806   0.48806   3.000      1    1    0        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.35062   0.35062   2.500      1    1    1        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -141,10 +141,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.41599   0.41599   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.39014   0.39014   2.000      0    1    0        0  OK      OK      OK
+0    taa             20   0.48806   0.48806   3.000      1    1    1        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.35158   0.35158   2.500      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -152,10 +152,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.45983   0.45983   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.39014   0.39014   2.000      0    1    0        0  OK      OK      OK
+0    taa             20   0.44638   0.44638   3.000      1    1    1        0  OK      OK      OK
+0    fas             10   0.30316   0.30316   2.000      0    1    1        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.35158   0.35158   2.500      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -163,10 +163,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.49204   0.49204   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.39014   0.39014   2.000      0    1    0        0  OK      OK      OK
+0    taa             20   0.44818   0.44818   3.000      1    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.35158   0.35158   2.500      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -174,10 +174,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.53585   0.53585   2.500      1    1    2        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.39014   0.39014   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.48756   0.48756   3.000      0    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.35158   0.35158   2.500      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -185,10 +185,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.49840   0.49840   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.39014   0.39014   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.48756   0.48756   3.000      0    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.38340   0.38340   2.500      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -196,10 +196,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.49840   0.49840   2.500      0    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.43936   0.43936   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.48756   0.48756   3.000      0    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.500      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -207,10 +207,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.49840   0.49840   2.500      1    1    0        0  OK      OK      OK
-0    fas             10   0.42140   0.42140   3.000      0    1    3        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   2.000      0    0    0        0  OK      OK      OK
-0    mig             18   0.43936   0.43936   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.48756   0.48756   3.000      1    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   2.000      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.500      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -220,16 +220,16 @@ Iles en erreur : 0  -> TOUT EST OK
 
 CENTRES (valeurs reelles)
 Grp  Nb iles    Revenu     Age   Gini  Gini norm.
-  2        1  6693.789  41.600  0.498       1.000
-  1        2  7580.862  52.306  0.430       0.737
-  0        1  8149.039  60.600  0.239       0.000
+  0        1  6520.201  46.250  0.488       1.000
+  2        1  7673.213  32.400  0.447       0.823
+  1        2  7260.672  58.122  0.343       0.377
 
 ILES
 Proc Ile            Revenu     Age   Gini      d0     d1     d2 Grp  Inflation (avant -> apres)
-0    taa          6693.789  41.600  0.498   1.732  0.871  0.000   2    2.500 ->  3.000  OK
-0    fas          7275.283  48.500  0.421   1.123  0.292  0.616   1    3.000 ->  3.000  OK
-0    bop          8149.039  60.600  0.239   0.000  0.942  1.732   0    2.000 ->  1.500  OK
-0    mig          7886.441  56.111  0.439   0.827  0.292  1.143   1    2.000 ->  2.000  OK
+0    taa          6520.201  46.250  0.488   0.000  0.969  1.104   0    3.000 ->  3.500  OK
+0    fas          6966.495  64.300  0.255   1.212  0.494  1.433   1    2.000 ->  1.500  OK
+0    bop          7673.213  32.400  0.447   1.104  0.989  0.000   2    3.000 ->  3.000  OK
+0    mig          7554.849  51.944  0.430   0.948  0.494  0.625   1    2.500 ->  2.000  OK
 
 Centres = moyenne de leur groupe : OK
 ==========================================
@@ -237,10 +237,10 @@ Centres = moyenne de leur groupe : OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.53730   0.53730   3.000      0    1    0        0  OK      OK      OK
-0    fas             10   0.23125   0.23125   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   1.500      0    0    0        0  OK      OK      OK
-0    mig             18   0.48652   0.48652   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.52984   0.52984   3.500      0    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   1.500      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.000      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -248,10 +248,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.53730   0.53730   3.000      1    1    0        0  OK      OK      OK
-0    fas             10   0.23125   0.23125   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   1.500      0    0    0        0  OK      OK      OK
-0    mig             18   0.52875   0.52875   2.000      1    1    0        0  OK      OK      OK
+0    taa             20   0.52984   0.52984   3.500      0    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   1.500      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.000      0    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -259,10 +259,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.53730   0.53730   3.000      0    1    1        0  OK      OK      OK
-0    fas             10   0.23125   0.23125   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   1.500      0    0    0        0  OK      OK      OK
-0    mig             18   0.52875   0.52875   2.000      0    1    0        0  OK      OK      OK
+0    taa             20   0.52984   0.52984   3.500      1    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   1.500      0    1    0        0  OK      OK      OK
+0    bop              5   0.44658   0.44658   3.000      0    0    1        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.000      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -270,10 +270,10 @@ Iles en erreur : 0  -> TOUT EST OK
 
 ================ NIVEAU 1 ================
 Proc Ile           Hab      Gini  Gini ref    Infl  Rempl  Max  18a  Err rev  Gini    Morts   Revenus
-0    taa             20   0.51608   0.51608   3.000      1    1    0        0  OK      OK      OK
-0    fas             10   0.23125   0.23125   3.000      0    1    0        0  OK      OK      OK
-0    bop              5   0.23929   0.23929   1.500      0    0    0        0  OK      OK      OK
-0    mig             18   0.52875   0.52875   2.000      0    1    1        0  OK      OK      OK
+0    taa             20   0.52984   0.52984   3.500      1    1    0        0  OK      OK      OK
+0    fas             10   0.25541   0.25541   1.500      0    1    0        0  OK      OK      OK
+0    bop              5   0.25484   0.25484   3.000      0    0    0        0  OK      OK      OK
+0    mig             18   0.43030   0.43030   2.000      1    1    0        0  OK      OK      OK
 
 Iles en erreur : 0  -> TOUT EST OK
 ==========================================
@@ -284,70 +284,70 @@ Iles en erreur : 0  -> TOUT EST OK
 ====================================
 4 iles dans ce monde :
 taa->20 habitants:
-taa_0 	99 ans 	(5338.505€)
-taa_1 	19 ans 	(2503.930€)
-taa_2 	58 ans 	(5313.400€)
-taa_3 	108 ans 	(4576.495€)
-taa_4 	74 ans 	(10420.055€)
-taa_5 	53 ans 	(4003.510€)
-taa_6 	80 ans 	(14537.273€)
-taa_7 	6 ans 	(0.000€)
-taa_8 	2 ans 	(0.000€)
-taa_9 	48 ans 	(4673.961€)
-taa_10 	0 ans 	(0.000€)
-taa_11 	42 ans 	(9448.343€)
-taa_12 	10 ans 	(0.000€)
-taa_13 	11 ans 	(0.000€)
-taa_14 	4 ans 	(0.000€)
-taa_15 	9 ans 	(0.000€)
-taa_16 	47 ans 	(10829.119€)
-taa_17 	93 ans 	(9984.408€)
-taa_18 	106 ans 	(5741.662€)
-taa_19 	25 ans 	(5540.279€)
-inflation : 3.000
-indice de Gini : 0.516
+taa_0 	78 ans 	(2636.656€)
+taa_1 	89 ans 	(2802.634€)
+taa_2 	0 ans 	(0.000€)
+taa_3 	1 ans 	(0.000€)
+taa_4 	11 ans 	(0.000€)
+taa_5 	106 ans 	(9650.354€)
+taa_6 	27 ans 	(6749.911€)
+taa_7 	102 ans 	(5040.946€)
+taa_8 	42 ans 	(12372.371€)
+taa_9 	100 ans 	(14635.974€)
+taa_10 	8 ans 	(0.000€)
+taa_11 	33 ans 	(2021.753€)
+taa_12 	44 ans 	(2250.959€)
+taa_13 	100 ans 	(5409.256€)
+taa_14 	103 ans 	(5576.814€)
+taa_15 	65 ans 	(9601.351€)
+taa_16 	34 ans 	(13872.483€)
+taa_17 	10 ans 	(0.000€)
+taa_18 	28 ans 	(12127.662€)
+taa_19 	12 ans 	(0.000€)
+inflation : 3.500
+indice de Gini : 0.530
 fas->10 habitants:
-fas_0 	50 ans 	(12282.302€)
-fas_1 	84 ans 	(6995.425€)
-fas_2 	103 ans 	(7786.130€)
-fas_3 	22 ans 	(3674.786€)
-fas_4 	22 ans 	(6750.802€)
-fas_5 	95 ans 	(6852.788€)
-fas_6 	48 ans 	(12024.939€)
-fas_7 	39 ans 	(6565.962€)
-fas_8 	22 ans 	(4040.577€)
-fas_9 	40 ans 	(14910.242€)
-inflation : 3.000
-indice de Gini : 0.231
-bop->5 habitants:
-bop_0 	86 ans 	(13165.932€)
-bop_1 	91 ans 	(10375.729€)
-bop_2 	40 ans 	(1525.062€)
-bop_3 	48 ans 	(10383.685€)
-bop_4 	58 ans 	(7795.058€)
+fas_0 	44 ans 	(12813.176€)
+fas_1 	104 ans 	(5659.971€)
+fas_2 	77 ans 	(3872.332€)
+fas_3 	73 ans 	(3746.349€)
+fas_4 	94 ans 	(6797.799€)
+fas_5 	84 ans 	(10711.240€)
+fas_6 	36 ans 	(10280.245€)
+fas_7 	101 ans 	(11054.712€)
+fas_8 	27 ans 	(2934.265€)
+fas_9 	43 ans 	(6069.748€)
 inflation : 1.500
-indice de Gini : 0.239
+indice de Gini : 0.255
+bop->5 habitants:
+bop_0 	34 ans 	(7257.442€)
+bop_1 	71 ans 	(10274.529€)
+bop_2 	19 ans 	(8101.980€)
+bop_3 	41 ans 	(8376.835€)
+bop_4 	17 ans 	(0.000€)
+inflation : 3.000
+indice de Gini : 0.255
 mig->18 habitants:
-mig_0 	102 ans 	(7982.251€)
-mig_1 	97 ans 	(7957.909€)
-mig_2 	2 ans 	(0.000€)
-mig_3 	4 ans 	(0.000€)
+mig_0 	32 ans 	(9268.310€)
+mig_1 	0 ans 	(0.000€)
+mig_2 	6 ans 	(0.000€)
+mig_3 	50 ans 	(3938.339€)
 mig_4 	7 ans 	(0.000€)
-mig_5 	86 ans 	(4349.529€)
-mig_6 	82 ans 	(11969.321€)
-mig_7 	97 ans 	(4087.151€)
-mig_8 	6 ans 	(0.000€)
-mig_9 	48 ans 	(8235.164€)
-mig_10 	103 ans 	(11855.715€)
-mig_11 	3 ans 	(0.000€)
-mig_12 	87 ans 	(3793.666€)
-mig_13 	63 ans 	(4565.924€)
-mig_14 	94 ans 	(11793.498€)
-mig_15 	18 ans 	(7142.000€)
-mig_16 	5 ans 	(0.000€)
-mig_17 	57 ans 	(12454.857€)
+mig_5 	53 ans 	(10808.062€)
+mig_6 	48 ans 	(7734.652€)
+mig_7 	89 ans 	(11445.753€)
+mig_8 	99 ans 	(13907.036€)
+mig_9 	99 ans 	(13908.457€)
+mig_10 	3 ans 	(0.000€)
+mig_11 	115 ans 	(6587.095€)
+mig_12 	29 ans 	(4752.965€)
+mig_13 	81 ans 	(2474.067€)
+mig_14 	48 ans 	(8224.638€)
+mig_15 	67 ans 	(2150.250€)
+mig_16 	86 ans 	(7017.430€)
+mig_17 	78 ans 	(12269.492€)
 inflation : 2.000
-indice de Gini : 0.529
+indice de Gini : 0.430
 connectivité : 
 0 0 1 1 
 0 0 1 0 

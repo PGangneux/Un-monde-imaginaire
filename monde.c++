@@ -182,7 +182,7 @@ float moyenne_revenu(const struct ile *ilei)
     float somme = 0;
     for (int j = 0; j < ilei->nb_hab; j++)
     {
-        if (ilei->liste_hab[j]->revenu >= 18){
+        if (ilei->liste_hab[j]->age >= 18){
             somme += ilei->liste_hab[j]->revenu;
             nb_per_maj += 1;
         }

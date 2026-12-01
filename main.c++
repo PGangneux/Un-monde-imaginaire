@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
 
     MPI_Barrier(MPI_COMM_WORLD);
 
-    simulation(local_monde, pid, nb_proc, 15);
+    simulation(local_monde, pid, nb_proc, 50);
 
     show(pid, nb_proc, local_monde);
     MPI_Barrier(MPI_COMM_WORLD);

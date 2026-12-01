@@ -9,8 +9,6 @@
 #include "affichage.hpp"
 #include "simulation.hpp"
 
-
-
 std::vector<photo_ile> sauvegarder_niveau1(const struct monde *m)
 {
     std::vector<photo_ile> photos(m->nb_iles);
@@ -75,9 +73,13 @@ void afficher_niveau1(const struct monde *m, const std::vector<photo_ile> &avant
         }
 
         // --- Vérification 2 : Gini (sur les revenus d'avant) ---
-        const double ref = gini_reference(avant[i].revenus);
-        const bool gini_ok = std::fabs(il->gini - ref) <= 1e-4
-                             && il->gini >= 0 && il->gini <= 1;
+        std::vector<double> revenus_majeurs;
+        for (int j = 0; j < n; j++)
+            if (avant[i].ages[j] >= 18)
+                revenus_majeurs.push_back(avant[i].revenus[j]);
+
+        const double ref = gini_reference(revenus_majeurs);
+        const bool gini_ok = std::fabs(il->gini - ref) <= 1e-4 && il->gini >= 0 && il->gini <= 1;
 
         // --- Vérifications 3 et 4 : âges et revenus ---
         int nb_remplaces = 0;
@@ -177,10 +179,9 @@ void afficher_niveau1(const struct monde *m, const std::vector<photo_ile> &avant
 
     std::cout << "\nIles en erreur : " << erreurs_global
               << (erreurs_global == 0 ? "  -> TOUT EST OK" : "  -> ERREUR") << "\n";
-    std::cout << "==========================================\n" << std::endl;
+    std::cout << "==========================================\n"
+              << std::endl;
 }
-
-
 
 // fonction realiser avec claude
 void afficher_niveau3(const struct monde *m, const float centres[3][3],
@@ -269,9 +270,8 @@ void afficher_niveau3(const struct monde *m, const float centres[3][3],
 
     // Affichés par Gini décroissant
     int ordre[3] = {0, 1, 2};
-    std::sort(ordre, ordre + 3, [&centres](int a, int b) {
-        return centres[a][2] > centres[b][2];
-    });
+    std::sort(ordre, ordre + 3, [&centres](int a, int b)
+              { return centres[a][2] > centres[b][2]; });
 
     for (int k = 0; k < 3; k++)
     {
@@ -314,8 +314,6 @@ void afficher_niveau3(const struct monde *m, const float centres[3][3],
 
     std::cout << "\nCentres = moyenne de leur groupe : "
               << (centres_ok ? "OK" : "ERREUR") << "\n";
-    std::cout << "==========================================\n" << std::endl;
+    std::cout << "==========================================\n"
+              << std::endl;
 }
-
-
-

@@ -13,7 +13,6 @@
 #include "simulation.hpp"
 #include "affichage.hpp"
 
-
 #include "monde.hpp"
 
 void niveau1(struct monde *m)
@@ -24,7 +23,7 @@ void niveau1(struct monde *m)
     {
         ile *ile = m->mes_iles[i];
         int nb_hab = ile->nb_hab;
-
+        int nb_hab_maj = 0;
 
         // Indice de Gini : on ne fait que lire les revenus
         double somme_revenus = 0;
@@ -32,19 +31,25 @@ void niveau1(struct monde *m)
 
         for (int j = 0; j < nb_hab; j++)
         {
-            double rj = ile->liste_hab[j]->revenu;
-            somme_revenus += rj;
-
-            for (int k = j + 1; k < nb_hab; k++)   // chaque paire une seule fois
+            if (ile->liste_hab[j]->age >= 18)
             {
-                somme_diff_absolues += 2.0 * fabs(rj - ile->liste_hab[k]->revenu);
+                double rj = ile->liste_hab[j]->revenu;
+                somme_revenus += rj;
+                nb_hab_maj ++; 
+
+                for (int k = j + 1; k < nb_hab; k++) // chaque paire une seule fois
+                {
+                    if (ile->liste_hab[k]->age >= 18){
+                        somme_diff_absolues += 2.0 * fabs(rj - ile->liste_hab[k]->revenu);
+                    }
+                }
             }
         }
 
         // Calcul de l'indice de Gini pour l'île (av maj salires)
         if (somme_revenus != 0)
         {
-            ile->gini = somme_diff_absolues / (2 * nb_hab * somme_revenus);
+            ile->gini = somme_diff_absolues / (2 * nb_hab_maj * somme_revenus);
         }
         else
         {
@@ -104,9 +109,7 @@ void niveau1(struct monde *m)
     }
 }
 
-void niveau2(struct monde *m, int year){}
-
-
+void niveau2(struct monde *m, int year) {}
 
 float distance_euclidienne(const float v[3], const float centre[3])
 {
@@ -160,7 +163,6 @@ bool attribution_groupes(const struct monde *m, const float centres[3][3],
     return changement_global != 0;
 }
 
-
 void init_centre(const struct monde *m, float centres[3][3],
                  float revenu_min_g, float revenu_max_g,
                  float age_min, float age_max,
@@ -181,8 +183,8 @@ void init_centre(const struct monde *m, float centres[3][3],
     }
 
     // Position de ma première île = nombre d'îles des processus précédents
-    //Elle suppose que les îles sont réparties par blocs dans l'ordre des processus, ce que fait ton init_local_world. 
-    //Elle suppose aussi qu'aucune île n'est vide.
+    // Elle suppose que les îles sont réparties par blocs dans l'ordre des processus
+    // Elle suppose aussi qu'aucune île n'est vide.
     int debut = 0;
     MPI_Exscan(&nb_local, &debut, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
     if (rang == 0)
@@ -227,7 +229,6 @@ void init_centre(const struct monde *m, float centres[3][3],
     MPI_Allreduce(MPI_IN_PLACE, &centres[0][0], 9, MPI_FLOAT, MPI_SUM, MPI_COMM_WORLD);
 }
 
-
 void calcul_centres(const struct monde *m, float centres[3][3],
                     const float mins[3], const float maxs[3],
                     const std::vector<int> &groupes)
@@ -263,13 +264,13 @@ void calcul_centres(const struct monde *m, float centres[3][3],
     }
 }
 
-void update_inflation(const struct monde *m, float centres[3][3], std::vector<int> groupes){
+void update_inflation(const struct monde *m, float centres[3][3], std::vector<int> groupes)
+{
     // Numéros des groupes, à trier par Gini décroissant
     int ordre[3] = {0, 1, 2};
 
-    std::sort(ordre, ordre + 3, [&centres](int a, int b) {
-        return centres[a][2] > centres[b][2];
-    });
+    std::sort(ordre, ordre + 3, [&centres](int a, int b)
+              { return centres[a][2] > centres[b][2]; });
 
     // ordre[0] = groupe avec le plus GRAND Gini
     // ordre[1] = groupe intermédiaire
@@ -277,9 +278,9 @@ void update_inflation(const struct monde *m, float centres[3][3], std::vector<in
 
     // Variation d'inflation de chaque groupe
     float variation[3];
-    variation[ordre[0]] = 0.5f;
+    variation[ordre[0]] = -0.5f;
     variation[ordre[1]] = 0.0f;
-    variation[ordre[2]] = -0.5f;
+    variation[ordre[2]] = 0.5f;
 
     // Chaque processus met à jour ses îles
     for (int i = 0; i < m->nb_iles; i++)
@@ -288,15 +289,7 @@ void update_inflation(const struct monde *m, float centres[3][3], std::vector<in
     }
 }
 
-
-
-
-
-
-
-
-
-void  niveau3(struct monde *m)
+void niveau3(struct monde *m)
 {
 
     // Ordre : { revenu, âge, gini }
@@ -321,7 +314,6 @@ void  niveau3(struct monde *m)
         calcul_centres(m, centres, mins, maxs, groupes);
     }
 
-
     // Sauvegarde avant modification
     std::vector<float> ancienne_inflation(m->nb_iles);
     for (int i = 0; i < m->nb_iles; i++)
@@ -330,7 +322,6 @@ void  niveau3(struct monde *m)
     update_inflation(m, centres, groupes);
 
     afficher_niveau3(m, centres, mins, maxs, groupes, ancienne_inflation);
-
 }
 
 void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
@@ -339,10 +330,11 @@ void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
     {
         std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
         niveau1(local_monde);
-        afficher_niveau1(local_monde, avant);   // à faire avant niveau2
+        afficher_niveau1(local_monde, avant); // à faire avant niveau2
         niveau2(local_monde, year);
 
-        if (year % 10 == 0){
+        if ((year + 1) % 10 == 0)
+        {
             niveau3(local_monde);
         }
 
