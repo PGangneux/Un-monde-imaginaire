@@ -101,7 +101,7 @@ void niveau1(struct monde *m)
     }
 }
 
-void niveau2(struct monde *m) {}
+void niveau2(struct monde *m, int year){}
 
 
 
@@ -467,22 +467,12 @@ void  niveau3(struct monde *m)
 
 void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
 {
-    for (int i = 0; i < nb_year; i++)
+    for (int year = 0; year < nb_year; year++)
     {
-        // Tous les ans
         niveau1(local_monde);
+        niveau2(local_monde, year);
 
-        // Tous les 5 ans et on commence an 0
-        if (i % 5 == 4)
-        {
-            MPI_Barrier(MPI_COMM_WORLD);
-            niveau2(local_monde);
-        }
-
-        // Tous les 10 ans et on commence an 0
-        if (i % 10 == 9)
-        {
-            MPI_Barrier(MPI_COMM_WORLD);
+        if (year % 10 == 0){
             niveau3(local_monde);
         }
 

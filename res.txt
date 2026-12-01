@@ -4,68 +4,68 @@
 ====================================
 4 iles dans ce monde :
 taa->20 habitants:
-taa_0 	81 ans 	(5414€)
-taa_1 	8 ans 	(0€)
-taa_2 	65 ans 	(5670€)
-taa_3 	82 ans 	(3079€)
-taa_4 	29 ans 	(8712€)
-taa_5 	16 ans 	(0€)
-taa_6 	72 ans 	(5603€)
-taa_7 	10 ans 	(0€)
-taa_8 	56 ans 	(2632€)
-taa_9 	57 ans 	(3160€)
-taa_10 	74 ans 	(3234€)
-taa_11 	3 ans 	(0€)
-taa_12 	39 ans 	(6961€)
-taa_13 	36 ans 	(7431€)
-taa_14 	92 ans 	(8698€)
-taa_15 	95 ans 	(6829€)
-taa_16 	85 ans 	(9621€)
-taa_17 	31 ans 	(5979€)
-taa_18 	34 ans 	(1338€)
-taa_19 	30 ans 	(4573€)
+taa_0 	48 ans 	(3491€)
+taa_1 	43 ans 	(5407€)
+taa_2 	29 ans 	(4415€)
+taa_3 	44 ans 	(7963€)
+taa_4 	62 ans 	(6644€)
+taa_5 	64 ans 	(4469€)
+taa_6 	57 ans 	(4263€)
+taa_7 	22 ans 	(9179€)
+taa_8 	51 ans 	(1064€)
+taa_9 	76 ans 	(6475€)
+taa_10 	63 ans 	(9067€)
+taa_11 	10 ans 	(0€)
+taa_12 	46 ans 	(2672€)
+taa_13 	65 ans 	(5360€)
+taa_14 	53 ans 	(7675€)
+taa_15 	96 ans 	(9036€)
+taa_16 	7 ans 	(0€)
+taa_17 	45 ans 	(7748€)
+taa_18 	96 ans 	(6452€)
+taa_19 	16 ans 	(0€)
 inflation : 0
 indice de Gini : 0
 fas->10 habitants:
-fas_0 	72 ans 	(9645€)
-fas_1 	58 ans 	(8816€)
-fas_2 	23 ans 	(3784€)
-fas_3 	89 ans 	(4454€)
-fas_4 	37 ans 	(7986€)
-fas_5 	40 ans 	(2517€)
-fas_6 	43 ans 	(2935€)
-fas_7 	93 ans 	(8225€)
-fas_8 	46 ans 	(1895€)
-fas_9 	96 ans 	(9540€)
+fas_0 	39 ans 	(4415€)
+fas_1 	30 ans 	(4975€)
+fas_2 	10 ans 	(0€)
+fas_3 	45 ans 	(3224€)
+fas_4 	28 ans 	(4533€)
+fas_5 	37 ans 	(3135€)
+fas_6 	9 ans 	(0€)
+fas_7 	12 ans 	(0€)
+fas_8 	38 ans 	(6061€)
+fas_9 	46 ans 	(3273€)
 inflation : 0
 indice de Gini : 0
 bop->5 habitants:
-bop_0 	87 ans 	(8030€)
-bop_1 	64 ans 	(2214€)
-bop_2 	58 ans 	(3764€)
-bop_3 	88 ans 	(6553€)
-bop_4 	84 ans 	(6693€)
+bop_0 	69 ans 	(7770€)
+bop_1 	64 ans 	(3769€)
+bop_2 	48 ans 	(5423€)
+bop_3 	22 ans 	(9750€)
+bop_4 	81 ans 	(3727€)
 inflation : 0
 indice de Gini : 0
 mig->18 habitants:
-mig_0 	72 ans 	(6142€)
-mig_1 	76 ans 	(2868€)
-mig_2 	75 ans 	(6559€)
-mig_3 	63 ans 	(3245€)
-mig_4 	33 ans 	(5009€)
-mig_5 	32 ans 	(2648€)
-mig_6 	41 ans 	(5929€)
-mig_7 	35 ans 	(2768€)
-mig_8 	11 ans 	(0€)
-mig_9 	33 ans 	(3663€)
-mig_10 	58 ans 	(6888€)
-mig_11 	98 ans 	(1707€)
-mig_12 	89 ans 	(8339€)
-mig_13 	9 ans 	(0€)
-mig_14 	82 ans 	(7467€)
-mig_15 	3 ans 	(0€)
-mig_16 	65 ans 	(6094€)
-mig_17 	75 ans 	(4003€)
+mig_0 	5 ans 	(0€)
+mig_1 	29 ans 	(9179€)
+mig_2 	72 ans 	(3599€)
+mig_3 	36 ans 	(2157€)
+mig_4 	94 ans 	(1514€)
+mig_5 	45 ans 	(2732€)
+mig_6 	25 ans 	(9723€)
+mig_7 	9 ans 	(0€)
+mig_8 	55 ans 	(6254€)
+mig_9 	73 ans 	(3443€)
+mig_10 	46 ans 	(1131€)
+mig_11 	39 ans 	(2658€)
+mig_12 	13 ans 	(0€)
+mig_13 	54 ans 	(7362€)
+mig_14 	60 ans 	(7888€)
+mig_15 	14 ans 	(0€)
+mig_16 	15 ans 	(0€)
+mig_17 	60 ans 	(5493€)
 inflation : 0
 indice de Gini : 0
 connectivité : 
@@ -80,16 +80,35 @@ Fin du processus 0
 
 CENTRES (valeurs reelles)
 Grp  Nb iles    Revenu     Age   Gini  Gini norm.
-  1        1  4704.714  53.833  0.407       1.000
-  2        1  5812.824  53.300  0.388       0.901
-  0        2  5715.250  77.950  0.245       0.162
+  1        2  4602.512  34.311  0.454       0.795
+  2        1  5963.529  49.800  0.335       0.407
+  0        1  6087.800  57.800  0.211       0.000
 
 ILES
 Proc Ile            Revenu     Age   Gini      d0     d1     d2 Grp  Inflation (avant -> apres)
-0    taa          5812.824  53.300  0.388   1.056  0.875  0.000   2    0.000 ->  0.000  OK
-0    fas          5979.700  69.700  0.276   0.363  1.300  0.775   0    0.000 -> -0.500  OK
-0    bop          5450.800  86.200  0.214   0.363  1.520  1.376   0    0.000 -> -0.500  OK
-0    mig          4704.714  53.833  0.407   1.367  0.000  0.875   1    0.000 ->  0.500  OK
+0    taa          5963.529  49.800  0.335   0.505  1.004  0.000   2    0.000 ->  0.000  OK
+0    fas          4230.857  30.400  0.391   1.532  0.320  1.185   1    0.000 ->  0.500  OK
+0    bop          6087.800  57.800  0.211   0.000  1.416  0.505   0    0.000 -> -0.500  OK
+0    mig          4974.167  38.222  0.517   1.368  0.320  0.902   1    0.000 ->  0.500  OK
+
+Centres = moyenne de leur groupe : OK
+==========================================
+
+
+================ NIVEAU 3 ================
+
+CENTRES (valeurs reelles)
+Grp  Nb iles    Revenu     Age   Gini  Gini norm.
+  1        2  5851.977  41.219  0.498       0.977
+  0        1  5790.168  67.800  0.211       0.122
+  2        1  5053.354  40.400  0.169       0.000
+
+ILES
+Proc Ile            Revenu     Age   Gini      d0     d1     d2 Grp  Inflation (avant -> apres)
+0    taa          6400.143  46.050  0.490   1.173  0.436  1.393   1    0.000 ->  0.500  OK
+0    fas          5053.354  40.400  0.169   1.037  1.143  0.000   2    0.500 ->  0.000  OK
+0    bop          5790.168  67.800  0.211   0.000  1.203  1.037   0   -0.500 -> -0.500  OK
+0    mig          5303.811  36.389  0.506   1.379  0.436  1.025   1    0.500 ->  1.000  OK
 
 Centres = moyenne de leur groupe : OK
 ==========================================
@@ -100,70 +119,70 @@ Centres = moyenne de leur groupe : OK
 ====================================
 4 iles dans ce monde :
 taa->20 habitants:
-taa_0 	3 ans 	(0.000€)
-taa_1 	23 ans 	(4402.000€)
-taa_2 	80 ans 	(5670.000€)
-taa_3 	7 ans 	(0.000€)
-taa_4 	44 ans 	(8712.000€)
-taa_5 	31 ans 	(3140.000€)
-taa_6 	87 ans 	(5603.000€)
-taa_7 	25 ans 	(9994.000€)
-taa_8 	0 ans 	(0.000€)
-taa_9 	72 ans 	(3160.000€)
-taa_10 	89 ans 	(3234.000€)
-taa_11 	11 ans 	(0.000€)
-taa_12 	54 ans 	(6961.000€)
-taa_13 	51 ans 	(7431.000€)
-taa_14 	107 ans 	(8698.000€)
-taa_15 	110 ans 	(6829.000€)
-taa_16 	100 ans 	(9621.000€)
-taa_17 	46 ans 	(5979.000€)
-taa_18 	49 ans 	(1338.000€)
-taa_19 	13 ans 	(0.000€)
-inflation : 0.000
-indice de Gini : 0.429
-fas->10 habitants:
-fas_0 	87 ans 	(9406.275€)
-fas_1 	73 ans 	(8597.793€)
-fas_2 	38 ans 	(3690.341€)
-fas_3 	104 ans 	(4343.758€)
-fas_4 	52 ans 	(7788.336€)
-fas_5 	55 ans 	(2454.701€)
-fas_6 	58 ans 	(2862.355€)
-fas_7 	108 ans 	(8021.421€)
-fas_8 	61 ans 	(1848.096€)
-fas_9 	111 ans 	(9303.872€)
-inflation : -0.500
-indice de Gini : 0.276
-bop->5 habitants:
-bop_0 	102 ans 	(7831.248€)
-bop_1 	79 ans 	(2159.201€)
-bop_2 	73 ans 	(3670.836€)
-bop_3 	103 ans 	(6390.805€)
-bop_4 	99 ans 	(6527.340€)
-inflation : -0.500
-indice de Gini : 0.213
-mig->18 habitants:
-mig_0 	87 ans 	(6297.093€)
-mig_1 	91 ans 	(2940.420€)
-mig_2 	90 ans 	(6724.623€)
-mig_3 	78 ans 	(3326.940€)
-mig_4 	48 ans 	(5135.483€)
-mig_5 	14 ans 	(0.000€)
-mig_6 	56 ans 	(6078.715€)
-mig_7 	50 ans 	(2837.896€)
-mig_8 	26 ans 	(2502.638€)
-mig_9 	48 ans 	(3755.495€)
-mig_10 	13 ans 	(0.000€)
-mig_11 	113 ans 	(1750.104€)
-mig_12 	104 ans 	(8549.570€)
-mig_13 	24 ans 	(5870.588€)
-mig_14 	97 ans 	(7655.551€)
-mig_15 	1 ans 	(0.000€)
-mig_16 	12 ans 	(0.000€)
-mig_17 	90 ans 	(4104.081€)
+taa_0 	63 ans 	(3561.345€)
+taa_1 	58 ans 	(5515.954€)
+taa_2 	0 ans 	(0.000€)
+taa_3 	59 ans 	(8123.458€)
+taa_4 	13 ans 	(0.000€)
+taa_5 	7 ans 	(0.000€)
+taa_6 	72 ans 	(4348.901€)
+taa_7 	37 ans 	(9363.961€)
+taa_8 	66 ans 	(1085.440€)
+taa_9 	91 ans 	(6605.475€)
+taa_10 	78 ans 	(9249.704€)
+taa_11 	3 ans 	(0.000€)
+taa_12 	11 ans 	(0.000€)
+taa_13 	80 ans 	(5468.007€)
+taa_14 	68 ans 	(7829.655€)
+taa_15 	111 ans 	(9218.080€)
+taa_16 	22 ans 	(4270.350€)
+taa_17 	1 ans 	(0.000€)
+taa_18 	111 ans 	(6582.011€)
+taa_19 	14 ans 	(0.000€)
 inflation : 0.500
-indice de Gini : 0.408
+indice de Gini : 0.492
+fas->10 habitants:
+fas_0 	54 ans 	(4640.784€)
+fas_1 	45 ans 	(5229.423€)
+fas_2 	25 ans 	(8948.902€)
+fas_3 	60 ans 	(3388.876€)
+fas_4 	43 ans 	(4764.818€)
+fas_5 	52 ans 	(3295.324€)
+fas_6 	24 ans 	(5808.654€)
+fas_7 	27 ans 	(4645.413€)
+fas_8 	53 ans 	(6370.960€)
+fas_9 	61 ans 	(3440.382€)
+inflation : 0.000
+indice de Gini : 0.169
+bop->5 habitants:
+bop_0 	84 ans 	(7243.429€)
+bop_1 	79 ans 	(3513.575€)
+bop_2 	63 ans 	(5055.483€)
+bop_3 	37 ans 	(9089.244€)
+bop_4 	96 ans 	(3474.421€)
+inflation : -0.500
+indice de Gini : 0.211
+mig->18 habitants:
+mig_0 	20 ans 	(7932.297€)
+mig_1 	44 ans 	(10040.180€)
+mig_2 	87 ans 	(3936.660€)
+mig_3 	51 ans 	(2359.371€)
+mig_4 	4 ans 	(0.000€)
+mig_5 	5 ans 	(0.000€)
+mig_6 	40 ans 	(10635.218€)
+mig_7 	2 ans 	(0.000€)
+mig_8 	70 ans 	(6840.753€)
+mig_9 	14 ans 	(0.000€)
+mig_10 	8 ans 	(0.000€)
+mig_11 	54 ans 	(2907.375€)
+mig_12 	28 ans 	(1838.849€)
+mig_13 	69 ans 	(8052.708€)
+mig_14 	75 ans 	(8628.059€)
+mig_15 	29 ans 	(5853.393€)
+mig_16 	30 ans 	(3405.922€)
+mig_17 	75 ans 	(6008.357€)
+inflation : 1.000
+indice de Gini : 0.473
 connectivité : 
 0 0 1 1 
 0 0 1 0 
