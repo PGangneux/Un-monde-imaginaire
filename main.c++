@@ -41,13 +41,13 @@ int main(int argc, char *argv[])
 
     struct monde *local_monde = generation(filename, nb_proc, pid, root);
 
-    show(pid, nb_proc, local_monde);
+    //show(pid, nb_proc, local_monde);
 
     MPI_Barrier(MPI_COMM_WORLD);
 
     simulation(local_monde, pid, nb_proc, 50);
 
-    show(pid, nb_proc, local_monde);
+    //show(pid, nb_proc, local_monde);
     MPI_Barrier(MPI_COMM_WORLD);
 
     liberer_monde(&local_monde);
