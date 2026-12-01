@@ -14,6 +14,7 @@
 #include "affichage.hpp"
 
 #include "monde.hpp"
+#include "simulation.hpp"
 
 void niveau1(struct monde *m)
 {
@@ -35,11 +36,12 @@ void niveau1(struct monde *m)
             {
                 double rj = ile->liste_hab[j]->revenu;
                 somme_revenus += rj;
-                nb_hab_maj ++; 
+                nb_hab_maj++;
 
                 for (int k = j + 1; k < nb_hab; k++) // chaque paire une seule fois
                 {
-                    if (ile->liste_hab[k]->age >= 18){
+                    if (ile->liste_hab[k]->age >= 18)
+                    {
                         somme_diff_absolues += 2.0 * fabs(rj - ile->liste_hab[k]->revenu);
                     }
                 }
@@ -72,7 +74,6 @@ void niveau1(struct monde *m)
         // Il y a le même nombre de mort que de naissance.
         double taux_mortalite = (rand() / (double)RAND_MAX) * 0.05;
         int nb_morts = round(ile->nb_hab * taux_mortalite);
-        // cout << "Taux de mortalité sur l'île " << ile->nom << " : " << taux_mortalite * 100 << "%" << "equivaut à " << ile->nb_hab * taux_mortalite << "morts"  << endl;
 
         // On choisit les indice aléatoirement
         int *indices_morts = (int *)malloc(nb_morts * sizeof(int));
@@ -109,7 +110,171 @@ void niveau1(struct monde *m)
     }
 }
 
-void niveau2(struct monde *m, int year) {}
+// Restitue le pid du processus sur lequel se trouve l'île
+int getIlePID(int nb_proc, int numIle, int global_nb_iles)
+{
+    int quotient = global_nb_iles / nb_proc;
+    int reste = global_nb_iles % nb_proc;
+    int pid;
+    // Si l'île se trouve sur un processus qui a une partie du reste
+    if (numIle < (quotient + 1) * reste)
+        pid = numIle / (quotient + 1);
+    else
+        // on enlève le nombre d'îles qui sont sur les processus qui ont une partie du reste du numéro de l'île recherché
+        // et on divise par le nombre d'îles par processus puis on ajoute le nombre de processus qui ont une partie du reste (reste)
+        pid = (numIle - (quotient + 1) * reste) / quotient + reste;
+    return pid;
+}
+
+void compare_update_iles_seq(monde *m, ile *ile, int ile_voisine_num)
+{
+    int local_voisine_num = ile_voisine_num - m->mes_iles[0]->num;
+    if (ile->gini < m->mes_iles[local_voisine_num]->gini)
+        increase_revenu(ile);
+    else
+        increase_revenu(m->mes_iles[local_voisine_num]);
+}
+
+void compare_update_iles_para(ile *ile, int pid_ile_voisine)
+{
+    float gini_voisine;
+    MPI_Sendrecv(&ile->gini, 1, MPI_FLOAT, pid_ile_voisine, 0, &gini_voisine, 1, MPI_FLOAT, pid_ile_voisine, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    if (ile->gini < gini_voisine)
+        increase_revenu(ile);
+}
+
+int lancerDe(int nb_lance)
+{
+    int meilleur_lance = 0;
+    for (int i = 0; i < nb_lance; i++)
+        meilleur_lance = max(meilleur_lance, 1 + rand() % 6);
+    return meilleur_lance;
+}
+
+bool verifier_casser_pont(float mediane, float mediane_voisine)
+{
+    float diff_medianes = fabs(mediane - mediane_voisine);
+    float ratio_diff = diff_medianes / ((mediane + mediane_voisine) / 2.0);
+    return ratio_diff > 0.05;
+}
+
+void casser_ponts_iles_seq(ile *ile, int ile_voisine_num, monde *m, int local_ile_num, int global_nb_iles)
+{
+    // On évite les doublons et permet de ne pas casser le pont avant la comparaison du coefficient de Gini de chaque île
+    if (ile->num > ile_voisine_num)
+    {
+        int local_voisine_num = ile_voisine_num - m->mes_iles[0]->num;
+        float mediane = revenu_mediant_ile(ile);
+        float mediane_voisine = revenu_mediant_ile(m->mes_iles[local_voisine_num]);
+        if (verifier_casser_pont(mediane, mediane_voisine))
+        {
+            bool do_casser_pont;
+            bool isIleSuperior = mediane > mediane_voisine;
+            if (isIleSuperior)
+                do_casser_pont = lancerDe(4) > lancerDe(2);
+            else
+                do_casser_pont = lancerDe(4) < lancerDe(2);
+
+            if (do_casser_pont)
+            {
+                casser_pont(m, local_ile_num, ile_voisine_num, global_nb_iles);
+                casser_pont(m, local_voisine_num, ile->num, global_nb_iles);
+            }
+        }
+    }
+}
+
+void casser_ponts_iles_para(ile *ile, int pid_ile_voisine, monde *m, int local_ile_num, int ile_voisine_num, int global_nb_iles)
+{
+    float mediane = revenu_mediant_ile(ile);
+    float mediane_voisine;
+
+    MPI_Sendrecv(&mediane, 1, MPI_FLOAT, pid_ile_voisine, 1, &mediane_voisine, 1, MPI_FLOAT, pid_ile_voisine, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+
+    if (verifier_casser_pont(mediane, mediane_voisine))
+    {
+        bool isIleSuperior = mediane > mediane_voisine;
+
+        int result = isIleSuperior ? lancerDe(4) : lancerDe(2);
+        int result_voisine;
+        MPI_Sendrecv(&result, 1, MPI_INT, pid_ile_voisine, 2, &result_voisine, 1, MPI_INT, pid_ile_voisine, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+
+        bool do_casser_pont = isIleSuperior ? (result > result_voisine) : (result_voisine > result);
+
+        if (do_casser_pont)
+            casser_pont(m, local_ile_num, ile_voisine_num, global_nb_iles);
+    }
+}
+
+void compare_update_iles(monde *m, ile *ile, int ile_voisine_num, int pid_ile_voisine, int pid)
+{
+    if (pid_ile_voisine == pid)
+        // Si l'île voisine se trouve sur le même procesus,
+        // on fait une comparaison et une mise à jour en séquentiel
+        compare_update_iles_seq(m, ile, ile_voisine_num);
+    else
+        compare_update_iles_para(ile, pid_ile_voisine);
+}
+
+void casser_ponts_iles(monde *m, int year, ile *ile, int ile_voisine_num, int pid_ile_voisine, int local_ile_num, int global_nb_iles, int pid)
+{
+    // Tous les 5 ans et on commence an 0
+    if (year % 5 == 4)
+    {
+        if (pid_ile_voisine == pid)
+            casser_ponts_iles_seq(ile, ile_voisine_num, m, local_ile_num, global_nb_iles);
+        else
+            casser_ponts_iles_para(ile, pid_ile_voisine, m, local_ile_num, ile_voisine_num, global_nb_iles);
+    }
+}
+
+struct lien_voisine_ile
+{
+    int local;
+    int num;
+    int voisine;
+    int pid_voisine;
+};
+
+bool avant(const lien_voisine_ile &x, const lien_voisine_ile &y)
+{
+    int xmin = min(x.num, x.voisine);
+    int xmax = max(x.num, x.voisine);
+    int ymin = min(y.num, y.voisine);
+    int ymax = max(y.num, y.voisine);
+    return (xmin != ymin) ? xmin < ymin : xmax < ymax;
+}
+
+void niveau2(struct monde *m, int year, int nb_proc, int pid, int global_nb_iles)
+{
+    // int premiere = pid * (global_nb_iles / nb_proc) + min(pid, global_nb_iles % nb_proc);
+
+    vector<lien_voisine_ile> liens;
+    for (int i = 0; i < m->nb_iles; i++)
+    {
+        ile *il = m->mes_iles[i];
+        for (int v = 0; v < global_nb_iles; v++)
+        {
+            if (m->mat_adj[i * global_nb_iles + v] != 1)
+                continue;
+            int p = getIlePID(nb_proc, v, global_nb_iles);
+            // pont entre deux îles locales : on ne le garde qu'une fois
+            // (même condition que dans compare_update_iles_seq)
+            if (p == pid && il->num < v)
+                continue;
+            liens.push_back({i, il->num, v, p});
+        }
+    }
+
+    sort(liens.begin(), liens.end(), avant);
+
+    for (const lien_voisine_ile &l : liens)
+    {
+        ile *il = m->mes_iles[l.local];
+        compare_update_iles(m, il, l.voisine, l.pid_voisine, pid);
+        casser_ponts_iles(m, year, il, l.voisine, l.pid_voisine, l.local, global_nb_iles, pid);
+    }
+}
 
 float distance_euclidienne(const float v[3], const float centre[3])
 {
@@ -321,17 +486,17 @@ void niveau3(struct monde *m)
 
     update_inflation(m, centres, groupes);
 
-    //afficher_niveau3(m, centres, mins, maxs, groupes, ancienne_inflation);
+    // afficher_niveau3(m, centres, mins, maxs, groupes, ancienne_inflation);
 }
 
-void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
+void simulation(monde *local_monde, int pid, int nb_proc, int nb_year, int global_nb_iles)
 {
     for (int year = 0; year < nb_year; year++)
     {
-        //std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
+        // std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
         niveau1(local_monde);
-        //afficher_niveau1(local_monde, avant); // à faire avant niveau2
-        niveau2(local_monde, year);
+        // afficher_niveau1(local_monde, avant); // à faire avant niveau2
+        niveau2(local_monde, year, nb_proc, pid, global_nb_iles);
 
         if ((year + 1) % 10 == 0)
         {

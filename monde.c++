@@ -4,6 +4,7 @@
 #include <limits>
 #include <mpi.h>
 #include "monde.hpp"
+#include <algorithm>
 
 // Construit les mondes locaux
 struct monde *generation(const char *filename, int nb_proc, int pid, int root)
@@ -160,6 +161,66 @@ void update_habitant(struct ile *ile_ptr, int index)
     snprintf(h->nom, sizeof(h->nom), "%s_%d", ile_ptr->nom, index);
     h->age = 0;
     h->revenu = 0;
+}
+
+float revenu_mediant_ile(struct ile *ile)
+{
+    int nb_hab = ile->nb_hab;
+    float *revenus = (float *)malloc(nb_hab * sizeof(float));
+    for (int i = 0; i < nb_hab; i++)
+    {
+        revenus[i] = ile->liste_hab[i]->revenu;
+    }
+    // Tri des revenus pour trouver la médiane
+    sort(revenus, revenus + nb_hab);
+    float mediane;
+    if (nb_hab % 2 == 0)
+    {
+        mediane = (revenus[nb_hab / 2 - 1] + revenus[nb_hab / 2]) / 2.0;
+    }
+    else
+    {
+        mediane = revenus[nb_hab / 2];
+    }
+    free(revenus);
+    return mediane;
+}
+
+int nb_ponts_ile(struct monde *m, int local_ile_num, int global_nb_iles)
+{
+    int start = local_ile_num * global_nb_iles;
+    int nb_ponts = 0;
+    for (int j = 0; j < global_nb_iles; j++)
+        if (m->mat_adj[start + j] == 1)
+            nb_ponts++;
+    return nb_ponts;
+}
+
+void iles_voisines(int *indices_ponts, struct monde *m, int local_ile_num, int global_nb_iles)
+{
+    int start = local_ile_num * global_nb_iles;
+    int index = 0;
+    for (int num_ile = 0; num_ile < global_nb_iles; num_ile++)
+        if (m->mat_adj[start + num_ile] == 1)
+        {
+            indices_ponts[index] = num_ile;
+            index++;
+        }
+}
+
+void increase_revenu(ile *ile)
+{
+    for (int k = 0; k < ile->nb_hab; k++)
+    {
+        habitant *h = ile->liste_hab[k];
+        if (h->age >= 18 && h->age < 25)
+            h->revenu *= 1.05;
+    }
+}
+
+void casser_pont(monde *m, int local_ile_num, int ile_voisine_num, int global_nb_iles)
+{
+    m->mat_adj[local_ile_num * global_nb_iles + ile_voisine_num] = 0;
 }
 
 // Ramène une valeur entre 0 et 1
@@ -336,7 +397,7 @@ void caracteristiques(const struct ile *il, const float mins[3],
 }
 
 
-void show(int pid, int nb_proc, struct monde *m)
+void show(int pid, int nb_proc, struct monde *m, int global_nb_iles)
 {
     for (int p = 0; p < nb_proc; p++)
     {
@@ -350,7 +411,7 @@ void show(int pid, int nb_proc, struct monde *m)
             cout << "       PROCESSUS " << pid << endl;
             cout << "====================================" << endl;
 
-            affichage_monde(m);
+            affichage_monde(m, global_nb_iles);
 
             cout << "Fin du processus " << pid << endl;
             cout << endl;
@@ -361,7 +422,7 @@ void show(int pid, int nb_proc, struct monde *m)
 
 void affichage_ile(struct ile *ile)
 {
-    cout << ile->nom << "->" << ile->nb_hab << " habitants:" << endl;
+    cout << ile->num << ": " << ile->nom << "->" << ile->nb_hab << " habitants:" << endl;
     for (int i = 0; i < ile->nb_hab; i++)
     {
         affichage_habitant(ile->liste_hab[i]);
@@ -381,13 +442,13 @@ void affichage_mat_adj(int *global_mat_adj, int local_nb_iles, int global_nb_ile
     }
 }
 
-void affichage_monde(struct monde *m)
+void affichage_monde(struct monde *m, int global_nb_iles)
 {
     cout << m->nb_iles << " iles dans ce monde :" << endl;
     for (int i = 0; i < m->nb_iles; i++)
         affichage_ile(m->mes_iles[i]);
     cout << "connectivité : " << endl;
-    affichage_mat_adj(m->mat_adj, m->nb_iles, sizeof(m->mat_adj[0]));
+    affichage_mat_adj(m->mat_adj, m->nb_iles, global_nb_iles);
 }
 
 void affichage_habitant(struct habitant *h)
@@ -397,10 +458,8 @@ void affichage_habitant(struct habitant *h)
 
 void liberer_habitant(ile *il, int ind)
 {
-    {
-        free(il->liste_hab[ind]);
-        il->liste_hab[ind] = NULL;
-    }
+    free(il->liste_hab[ind]);
+    il->liste_hab[ind] = NULL;
 }
 
 void liberer_ile(monde **m, int i)
@@ -419,9 +478,7 @@ void liberer_ile(monde **m, int i)
 void liberer_monde(struct monde **m)
 {
     for (int ind = 0; ind < (*m)->nb_iles; ind++)
-    {
         liberer_ile(m, ind);
-    }
     free((*m)->mes_iles);
     (*m)->mes_iles = NULL;
     free((*m)->mat_adj);
