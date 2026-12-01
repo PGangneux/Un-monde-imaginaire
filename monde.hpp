@@ -46,7 +46,7 @@ void creation_habitants(struct ile *ile_ptr);
 
 void update_habitant(struct ile *ile_ptr, int index);
 
-int revenu_mediant_ile(struct ile *ile);
+float revenu_mediant_ile(struct ile *ile);
 
 int nb_ponts_ile(struct monde *m, int local_ile_num, int global_nb_iles);
 

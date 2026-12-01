@@ -157,7 +157,7 @@ void update_habitant(struct ile *ile_ptr, int index)
     h->revenu = 0;
 }
 
-int revenu_mediant_ile(struct ile *ile)
+float revenu_mediant_ile(struct ile *ile)
 {
     int nb_hab = ile->nb_hab;
     float *revenus = (float *)malloc(nb_hab * sizeof(float));

@@ -19,7 +19,7 @@ $(TARGET): $(OBJ)
 
 # Utilisation : make run NP=5 ROOT=1 (ou make run par défaut 4 processus, root 0)
 NP ?= 4
-FICHIER=monde2.txt
+FICHIER=monde1.txt
 ROOT ?= 0
 
 run: $(TARGET)

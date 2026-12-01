@@ -110,10 +110,11 @@ void compare_update_iles_seq(monde *m, ile *ile, int ile_voisine_num)
     // Évite la double mise à jour
     if (ile->num > ile_voisine_num)
     {
-        if (ile->gini > m->mes_iles[ile_voisine_num]->gini)
+        int local_voisine_num = ile_voisine_num - m->mes_iles[0]->num;
+        if (ile->gini > m->mes_iles[local_voisine_num]->gini)
             increase_revenu(ile);
         else
-            increase_revenu(m->mes_iles[ile_voisine_num]);
+            increase_revenu(m->mes_iles[local_voisine_num]);
     }
 }
 
@@ -133,7 +134,7 @@ int lancerDe(int nb_lance)
     return meilleur_lance;
 }
 
-bool verifier_casser_pont(int mediane, int mediane_voisine)
+bool verifier_casser_pont(float mediane, float mediane_voisine)
 {
     float diff_medianes = fabs(mediane - mediane_voisine);
     float ratio_diff = diff_medianes / ((mediane + mediane_voisine) / 2.0);
@@ -145,8 +146,9 @@ void casser_ponts_iles_seq(ile *ile, int ile_voisine_num, monde *m, int local_il
     // On évite les doublons et permet de ne pas casser le pont avant la comparaison du coefficient de Gini de chaque île
     if (ile->num > ile_voisine_num)
     {
-        int mediane = revenu_mediant_ile(ile);
-        int mediane_voisine = revenu_mediant_ile(m->mes_iles[ile_voisine_num]);
+        int local_voisine_num = ile_voisine_num - m->mes_iles[0]->num;
+        float mediane = revenu_mediant_ile(ile);
+        float mediane_voisine = revenu_mediant_ile(m->mes_iles[local_voisine_num]);
         if (verifier_casser_pont(mediane, mediane_voisine))
         {
             bool do_casser_pont;
@@ -159,7 +161,7 @@ void casser_ponts_iles_seq(ile *ile, int ile_voisine_num, monde *m, int local_il
             if (do_casser_pont)
             {
                 casser_pont(m, local_ile_num, ile_voisine_num, global_nb_iles);
-                casser_pont(m, (ile->num - ile_voisine_num), local_ile_num, global_nb_iles);
+                casser_pont(m, local_voisine_num, ile->num, global_nb_iles);
             }
         }
     }
@@ -167,10 +169,10 @@ void casser_ponts_iles_seq(ile *ile, int ile_voisine_num, monde *m, int local_il
 
 void casser_ponts_iles_para(ile *ile, int pid_ile_voisine, monde *m, int local_ile_num, int ile_voisine_num, int global_nb_iles, int pid)
 {
-    int mediane = revenu_mediant_ile(ile);
-    int mediane_voisine;
+    float mediane = revenu_mediant_ile(ile);
+    float mediane_voisine;
 
-    MPI_Sendrecv(&mediane, 1, MPI_INT, pid_ile_voisine, 1, &mediane_voisine, 1, MPI_INT, pid_ile_voisine, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    MPI_Sendrecv(&mediane, 1, MPI_FLOAT, pid_ile_voisine, 1, &mediane_voisine, 1, MPI_FLOAT, pid_ile_voisine, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
 
     if (verifier_casser_pont(mediane, mediane_voisine))
     {
