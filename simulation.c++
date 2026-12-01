@@ -1,6 +1,7 @@
 #include <mpi.h>
 #include <cmath>
 #include "monde.hpp"
+#include "simulation.hpp"
 
 void niveau1(struct monde *m)
 {
@@ -52,7 +53,6 @@ void niveau1(struct monde *m)
         // Il y a le même nombre de mort que de naissance.
         double taux_mortalite = (rand() / (double)RAND_MAX) * 0.05;
         int nb_morts = round(ile->nb_hab * taux_mortalite);
-        // cout << "Taux de mortalité sur l'île " << ile->nom << " : " << taux_mortalite * 100 << "%" << "equivaut à " << ile->nb_hab * taux_mortalite << "morts"  << endl;
 
         // On choisit les indice aléatoirement
         int *indices_morts = (int *)malloc(nb_morts * sizeof(int));
@@ -89,13 +89,157 @@ void niveau1(struct monde *m)
     }
 }
 
-void niveau2(struct monde *m, int year)
+// Restitue le pid du processus sur lequel se trouve l'île
+int getIlePID(int nb_proc, int numIle, int global_nb_iles)
 {
+    int quotient = global_nb_iles / nb_proc;
+    int reste = global_nb_iles % nb_proc;
+    int pid;
+    // Si l'île se trouve sur un processus qui a une partie du reste
+    if (numIle < (quotient + 1) * reste)
+        pid = numIle / (quotient + 1);
+    else
+        // on enlève le nombre d'îles qui sont sur les processus qui ont une partie du reste du numéro de l'île recherché
+        // et on divise par le nombre d'îles par processus puis on ajoute le nombre de processus qui ont une partie du reste (reste)
+        pid = (numIle - (quotient + 1) * reste) / quotient + reste;
+    return pid;
+}
 
+void compare_update_iles_seq(monde *m, ile *ile, int ile_voisine_num)
+{
+    // Évite la double mise à jour
+    if (ile->num > ile_voisine_num)
+    {
+        if (ile->gini > m->mes_iles[ile_voisine_num]->gini)
+            increase_revenu(ile);
+        else
+            increase_revenu(m->mes_iles[ile_voisine_num]);
+    }
+}
+
+void compare_update_iles_para(ile *ile, int pid_ile_voisine, int pid)
+{
+    float gini_voisine;
+    MPI_Sendrecv(&ile->gini, 1, MPI_FLOAT, pid_ile_voisine, 0, &gini_voisine, 1, MPI_FLOAT, pid_ile_voisine, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+    if (ile->gini < gini_voisine)
+        increase_revenu(ile);
+}
+
+int lancerDe(int nb_lance)
+{
+    int meilleur_lance = 0;
+    for (int i = 0; i < nb_lance; i++)
+        meilleur_lance = max(meilleur_lance, 1 + rand() % 6);
+    return meilleur_lance;
+}
+
+bool verifier_casser_pont(int mediane, int mediane_voisine)
+{
+    float diff_medianes = fabs(mediane - mediane_voisine);
+    float ratio_diff = diff_medianes / ((mediane + mediane_voisine) / 2.0);
+    return ratio_diff > 0.05;
+}
+
+void casser_ponts_iles_seq(ile *ile, int ile_voisine_num, monde *m, int local_ile_num, int global_nb_iles)
+{
+    // On évite les doublons et permet de ne pas casser le pont avant la comparaison du coefficient de Gini de chaque île
+    if (ile->num > ile_voisine_num)
+    {
+        int mediane = revenu_mediant_ile(ile);
+        int mediane_voisine = revenu_mediant_ile(m->mes_iles[ile_voisine_num]);
+        if (verifier_casser_pont(mediane, mediane_voisine))
+        {
+            bool do_casser_pont;
+            bool isIleSuperior = mediane > mediane_voisine;
+            if (isIleSuperior)
+                do_casser_pont = lancerDe(4) > lancerDe(2);
+            else
+                do_casser_pont = lancerDe(4) < lancerDe(2);
+
+            if (do_casser_pont)
+            {
+                casser_pont(m, local_ile_num, ile_voisine_num, global_nb_iles);
+                casser_pont(m, (ile->num - ile_voisine_num), local_ile_num, global_nb_iles);
+            }
+        }
+    }
+}
+
+void casser_ponts_iles_para(ile *ile, int pid_ile_voisine, monde *m, int local_ile_num, int ile_voisine_num, int global_nb_iles, int pid)
+{
+    int mediane = revenu_mediant_ile(ile);
+    int mediane_voisine;
+
+    MPI_Sendrecv(&mediane, 1, MPI_INT, pid_ile_voisine, 1, &mediane_voisine, 1, MPI_INT, pid_ile_voisine, 1, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+
+    if (verifier_casser_pont(mediane, mediane_voisine))
+    {
+        int result;
+        int result_voisine;
+        bool do_casser_pont;
+        bool isIleSuperior = mediane > mediane_voisine;
+        if (isIleSuperior)
+        {
+            result = lancerDe(4);
+            MPI_Send(&result, 1, MPI_INT, pid_ile_voisine, 2, MPI_COMM_WORLD);
+            MPI_Recv(&result_voisine, 1, MPI_INT, pid_ile_voisine, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+            do_casser_pont = result > result_voisine;
+        }
+        else
+        {
+            result = lancerDe(2);
+            MPI_Recv(&result_voisine, 1, MPI_INT, pid_ile_voisine, 2, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
+            MPI_Send(&result, 1, MPI_INT, pid_ile_voisine, 2, MPI_COMM_WORLD);
+            do_casser_pont = result_voisine > result;
+        }
+
+        if (do_casser_pont)
+            casser_pont(m, local_ile_num, ile_voisine_num, global_nb_iles);
+    }
+}
+
+void compare_update_iles(monde *m, ile *ile, int ile_voisine_num, int pid_ile_voisine, int pid)
+{
+    if (pid_ile_voisine == pid)
+        // Si l'île voisine se trouve sur le même procesus,
+        // on fait une comparaison et une mise à jour en séquentiel
+        compare_update_iles_seq(m, ile, ile_voisine_num);
+    else
+        compare_update_iles_para(ile, pid_ile_voisine, pid);
+}
+
+void casser_ponts_iles(monde *m, int year, ile *ile, int ile_voisine_num, int pid_ile_voisine, int local_ile_num, int global_nb_iles, int pid)
+{
     // Tous les 5 ans et on commence an 0
     if (year % 5 == 4)
     {
-        MPI_Barrier(MPI_COMM_WORLD);
+        if (pid_ile_voisine == pid)
+            casser_ponts_iles_seq(ile, ile_voisine_num, m, local_ile_num, global_nb_iles);
+        else
+            casser_ponts_iles_para(ile, pid_ile_voisine, m, local_ile_num, ile_voisine_num, global_nb_iles, pid);
+    }
+}
+
+void niveau2(struct monde *m, int year, int nb_proc, int pid, int global_nb_iles)
+{
+    for (int local_ile_num = 0; local_ile_num < m->nb_iles; local_ile_num++)
+    {
+        struct ile *ile = m->mes_iles[local_ile_num];
+        int nb_ponts = nb_ponts_ile(m, local_ile_num, global_nb_iles);
+        int *indices_ponts = (int *)malloc(nb_ponts * sizeof(int));
+        iles_voisines(indices_ponts, m, local_ile_num, global_nb_iles);
+
+        for (int j = 0; j < nb_ponts; j++)
+        {
+            int ile_voisine_num = indices_ponts[j];
+
+            int pid_ile_voisine = getIlePID(nb_proc, ile_voisine_num, global_nb_iles);
+
+            compare_update_iles(m, ile, ile_voisine_num, pid_ile_voisine, pid);
+
+            casser_ponts_iles(m, year, ile, ile_voisine_num, pid_ile_voisine, local_ile_num, global_nb_iles, pid);
+        }
+        free(indices_ponts);
     }
 }
 
@@ -109,12 +253,12 @@ void niveau3(struct monde *m, int year)
     }
 }
 
-void simulation(monde *local_monde, int pid, int nb_proc, int nb_year)
+void simulation(monde *local_monde, int pid, int nb_proc, int nb_year, int global_nb_iles)
 {
     for (int year = 0; year < nb_year; year++)
     {
         niveau1(local_monde);
-        niveau2(local_monde, year);
+        niveau2(local_monde, year, nb_proc, pid, global_nb_iles);
         niveau3(local_monde, year);
 
         // cout << endl;

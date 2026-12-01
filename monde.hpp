@@ -46,11 +46,19 @@ void creation_habitants(struct ile *ile_ptr);
 
 void update_habitant(struct ile *ile_ptr, int index);
 
-struct monde *init_local_world(struct monde *m, int nb_proc, int pid);
+int revenu_mediant_ile(struct ile *ile);
 
-void show(int pid, int nb_proc, struct monde *m);
+int nb_ponts_ile(struct monde *m, int local_ile_num, int global_nb_iles);
 
-void affichage_monde(struct monde *m);
+void iles_voisines(int *indices_ponts, struct monde *m, int local_ile_num, int global_nb_iles);
+
+void increase_revenu(ile *ile);
+
+void casser_pont(monde *m, int local_ile_num, int ile_voisine_num, int global_nb_iles);
+
+void show(int pid, int nb_proc, struct monde *m, int global_nb_iles);
+
+void affichage_monde(struct monde *m, int global_nb_iles);
 
 void affichage_mat_adj(int *global_mat_adj, int local_nb_iles, int global_nb_iles);
 
