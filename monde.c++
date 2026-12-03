@@ -186,6 +186,21 @@ float revenu_mediant_ile(struct ile *ile)
     return mediane;
 }
 
+
+#include <iostream>
+
+using namespace std;
+
+void swap(int* a, int* b){
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+
+
+
+
 int nb_ponts_ile(struct monde *m, int local_ile_num, int global_nb_iles)
 {
     int start = local_ile_num * global_nb_iles;
