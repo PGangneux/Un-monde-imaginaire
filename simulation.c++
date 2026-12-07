@@ -219,7 +219,7 @@ void compare_update_iles(monde *m, ile *ile, int ile_voisine_num, int pid_ile_vo
 void casser_ponts_iles(monde *m, int year, ile *ile, int ile_voisine_num, int pid_ile_voisine, int local_ile_num, int global_nb_iles, int pid)
 {
     // Tous les 5 ans et on commence an 0
-    if (year % 5 == 4)
+    if ((year + 1) % 5 == 0)
     {
         if (pid_ile_voisine == pid)
             casser_ponts_iles_seq(ile, ile_voisine_num, m, local_ile_num, global_nb_iles);
@@ -247,8 +247,6 @@ bool avant(const lien_voisine_ile &x, const lien_voisine_ile &y)
 
 void niveau2(struct monde *m, int year, int nb_proc, int pid, int global_nb_iles)
 {
-    // int premiere = pid * (global_nb_iles / nb_proc) + min(pid, global_nb_iles % nb_proc);
-
     vector<lien_voisine_ile> liens;
     for (int i = 0; i < m->nb_iles; i++)
     {
@@ -259,7 +257,6 @@ void niveau2(struct monde *m, int year, int nb_proc, int pid, int global_nb_iles
                 continue;
             int p = getIlePID(nb_proc, v, global_nb_iles);
             // pont entre deux îles locales : on ne le garde qu'une fois
-            // (même condition que dans compare_update_iles_seq)
             if (p == pid && il->num < v)
                 continue;
             liens.push_back({i, il->num, v, p});
