@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
         filename = "monde2.txt";
     }
 
-    int nb_year = 10;
+    int nb_year = 50;
 
     struct monde *local_monde = generation(filename, nb_proc, pid, root);
 
@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
 
     simulation(local_monde, pid, nb_proc, nb_year, global_nb_iles);
 
-    show(pid, nb_proc, local_monde, global_nb_iles);
+    //show(pid, nb_proc, local_monde, global_nb_iles);
 
     liberer_monde(&local_monde);
 

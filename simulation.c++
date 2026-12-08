@@ -483,16 +483,16 @@ void niveau3(struct monde *m)
 
     update_inflation(m, centres, groupes);
 
-    // afficher_niveau3(m, centres, mins, maxs, groupes, ancienne_inflation);
+    //afficher_niveau3(m, centres, mins, maxs, groupes, ancienne_inflation);
 }
 
 void simulation(monde *local_monde, int pid, int nb_proc, int nb_year, int global_nb_iles)
 {
     for (int year = 0; year < nb_year; year++)
     {
-        // std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
+        //std::vector<photo_ile> avant = sauvegarder_niveau1(local_monde);
         niveau1(local_monde);
-        // afficher_niveau1(local_monde, avant); // à faire avant niveau2
+        //afficher_niveau1(local_monde, avant); // à faire avant niveau2
         niveau2(local_monde, year, nb_proc, pid, global_nb_iles);
 
         if ((year + 1) % 10 == 0)
