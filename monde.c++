@@ -163,25 +163,55 @@ void update_habitant(struct ile *ile_ptr, int index)
     h->revenu = 0;
 }
 
+/// @brief Détermine si un habitant est majeur
+/// @param habitant 
+/// @return 
+bool is_majeur(struct habitant *habitant)
+{
+    return habitant->age >= 18;
+}
+
+/// @brief Recupère le nombre d'habitants majeurs d'une île
+/// @param ile 
+/// @return 
+int nb_majeurs(struct ile *ile)
+{
+    int total = 0;
+    for (int i = 0; i < ile->nb_hab; i++)
+        if (is_majeur(ile->liste_hab[i]))
+            total++;
+    return total;
+}
+
+/// @brief Récupère la liste des revenus des habitants majeurs d'une île
+/// @param ile 
+/// @param revenus 
+void revenus_majeurs(struct ile *ile, float *revenus)
+{
+    int ind_maj = 0;
+    for (int i = 0; i < ile->nb_hab; i++)
+        if (is_majeur(ile->liste_hab[i]))
+        {
+            revenus[ind_maj] = ile->liste_hab[i]->revenu;
+            ind_maj++;
+        }
+}
+
+/// @brief Récupère le revenu médiant d'une île
+/// @param ile 
+/// @return 
 float revenu_mediant_ile(struct ile *ile)
 {
-    int nb_hab = ile->nb_hab;
-    float *revenus = (float *)malloc(nb_hab * sizeof(float));
-    for (int i = 0; i < nb_hab; i++)
-    {
-        revenus[i] = ile->liste_hab[i]->revenu;
-    }
+    int nb_maj = nb_majeurs(ile);
+    float *revenus = (float *)malloc(nb_maj * sizeof(float));
+    revenus_majeurs(ile, revenus);
     // Tri des revenus pour trouver la médiane
-    sort(revenus, revenus + nb_hab);
+    sort(revenus, revenus + nb_maj);
     float mediane;
-    if (nb_hab % 2 == 0)
-    {
-        mediane = (revenus[nb_hab / 2 - 1] + revenus[nb_hab / 2]) / 2.0;
-    }
+    if (nb_maj % 2 == 0)
+        mediane = (revenus[nb_maj / 2 - 1] + revenus[nb_maj / 2]) / 2.0;
     else
-    {
-        mediane = revenus[nb_hab / 2];
-    }
+        mediane = revenus[nb_maj / 2];
     free(revenus);
     return mediane;
 }
